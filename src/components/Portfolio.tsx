@@ -4,9 +4,14 @@ import { motion } from "framer-motion";
 
 import Image from "next/image";
 import Link from "next/link";
-import { caseStudiesByEvidence, cardCreatives } from "@/data/caseStudies";
+import { BEST_WORK_PATH, bestWork, caseStudiesByEvidence, cardCreatives } from "@/data/caseStudies";
 
 export default function Portfolio() {
+  const best = bestWork();
+  const reelCount = best.reduce((n, g) => n + g.reels.length, 0);
+  // Alternate clients so the preview shows the range of the work.
+  const preview = [0, 1].flatMap((i) => best.map((g) => g.reels[i])).filter(Boolean);
+
   return (
     <section className="relative min-h-[70vh] py-16 overflow-hidden bg-white">
       <div className="absolute inset-0 bg-dot-pattern opacity-50 z-0 pointer-events-none" />
@@ -29,6 +34,33 @@ export default function Portfolio() {
               Real campaigns for beauty, education, e-commerce, real estate, music and food brands in Pakistan: what each client needed, what we did, and the results where the client has cleared them for publishing.
             </p>
           </div>
+
+          {/* Our Best Work folder */}
+          <Link
+            href={BEST_WORK_PATH}
+            className="group mb-8 max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-end overflow-hidden rounded-3xl bg-[#09090b] text-white px-8 pt-8 md:px-12 md:pt-12 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8000E] focus-visible:ring-offset-4"
+          >
+            <div className="md:pb-12">
+              <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-none">Our best work</h2>
+              <p className="mt-4 text-sm sm:text-base text-zinc-300 font-medium leading-relaxed max-w-sm">
+                {reelCount} hand-picked reels for {best.map((g) => g.clientName).join(" and ")}.
+              </p>
+              <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold underline decoration-[#E8000E] decoration-2 underline-offset-8">
+                Watch the videos
+                <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform duration-300">→</span>
+              </span>
+            </div>
+            <div className="grid grid-cols-4 gap-2 sm:gap-3 h-36 sm:h-52 md:h-60">
+              {preview.map((reel, i) => (
+                <div
+                  key={reel.id}
+                  className={`relative overflow-hidden rounded-t-xl transition-transform duration-500 motion-reduce:transition-none ${i % 2 ? "translate-y-6 group-hover:translate-y-2" : "group-hover:translate-y-3"}`}
+                >
+                  <Image src={reel.thumbnail} alt="" fill sizes="(max-width: 768px) 22vw, 130px" quality={80} className="object-cover" />
+                </div>
+              ))}
+            </div>
+          </Link>
 
           {/* Client Selection Boxes */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { INDUSTRIES } from "@/data/industries";
-import { CASE_STUDIES } from "@/data/caseStudies";
+import { BEST_WORK_PATH, CASE_STUDIES } from "@/data/caseStudies";
 import { ARTICLES } from "@/content/blog/meta";
 
 /**
@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/free-growth-audit", 0.8, "monthly"),
     entry("/media-network", 0.8, "monthly"),
     entry("/portfolio", 0.8, "monthly"),
+    entry(BEST_WORK_PATH, 0.7, "monthly", "2026-12-29"),
     ...CASE_STUDIES.map((c) => entry(`/portfolio/${c.id}`, 0.7, "monthly")),
     entry("/industries", 0.7, "monthly"),
     ...INDUSTRIES.map((i) => entry(`/industries/${i.slug}`, 0.7, "monthly")),

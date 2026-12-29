@@ -339,18 +339,18 @@ export const CASE_STUDIES: CaseStudy[] = [
     reels: [
       { id: "DRU3Y7zjAJf", title: "Studio Space Showcase - Sunlight & Aesthetic Backdrops", category: "promo" },
       { id: "DRhfljAjGB-", title: "BTS - Behind the scenes of a catalog shoot in action", category: "bts" },
-      { id: "DRryuxiDG5H", title: "Studio Walkthrough - Layout options for events & activities", category: "promo" },
+      { id: "DRryuxiDG5H", title: "Things in Our Studio That Just Make Sense", category: "promo" },
       { id: "DSDHJPtjLKQ", title: "Q&A - How to book the studio for private brand activities", category: "qa" },
-      { id: "DSfVt1QjGwp", title: "Studio Showcase - Tour Of The Studio", category: "promo" },
+      { id: "DSfVt1QjGwp", title: "This Is What the Best Studio in Lahore Looks Like", category: "promo" },
       { id: "DTFyzSTDFxO", title: "Event Promo - Booking the studio for workshops", category: "promo" },
       { id: "DTQQSSGjJH_", title: "Q&A - What's In My Bag?", category: "qa" },
       { id: "DTVK-UiDIlc", title: "Studio Showcase - What the Best Studio in Lahore Gets You", category: "promo" },
       { id: "DTdWoRGjOsW", title: "Last Minute Bookings - What's Possible?", category: "promo" },
-      { id: "DTiX3vMjIA3", title: "Client Review - Host your next event or activity here", category: "qa" },
+      { id: "DTiX3vMjIA3", title: "Studio Review ft. Lujain", category: "qa" },
       { id: "DTlRYjwjMHL", title: "Busting Studio Myths", category: "qa" },
       { id: "DTnMrZCDPBo", title: "What's In My Bag ft. Lujain", category: "promo" },
       { id: "DT25rMsDPfz", title: "What Do You Get When You Book The Studio?", category: "qa" },
-      { id: "DUqfaU3jDzK", title: "Reality Show.", category: "promo" },
+      { id: "DUqfaU3jDzK", title: "POV: Your Set Turns Into a Reality Show", category: "promo" },
     ],
   },
   {
@@ -391,17 +391,18 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "Flight Education Consultants",
     subtitle: "Global Student Placement & Visas",
     description:
-      "A Reels and social campaign for a study-abroad consultancy: success stories, country guides and Q&A on visas for the UK, Canada, Australia and Europe.",
+      "A Reels and social campaign for a study-abroad consultancy: Ivy League admissions advice, study-abroad myths and student interviews.",
     category: "Education Consultant",
     industry: "education",
     services: ["content-creation", "social-media-management", "meta-ads"],
     challenge: "Build trust with students and parents considering study abroad, and generate consultation inquiries.",
     approach: [
-      "Produced country guides (UK, Australia, Canada, USA, Germany, Sweden) answering common questions.",
-      "Turned visa approvals into success-story reels.",
-      "Ran recurring Q&A reels on IELTS, gap years, blocked accounts and post-study work visas.",
+      "Turned Ivy League admissions advice into quick reels: tier lists, 30-second strategies and officer green flags.",
+      "Took on common study-abroad myths, from university rankings to how easy Canada really is.",
+      "Interviewed students on gap years, dream universities, sports and studying in Pakistan.",
     ],
-    results: ["Campaign content highlighted the consultancy's 98% visa approval rate"],
+    results: [],
+    resultsTodo: "[[TODO: confirm Flight campaign results (inquiries, consultations, views). The 98% visa approval rate is the consultancy's own figure, not a campaign result]]",
     stats: [
       { label: "Visa Success", value: "98% Approvals" },
       { label: "Destinations", value: "UK, CAN, AUS, EU" },
@@ -414,26 +415,26 @@ export const CASE_STUDIES: CaseStudy[] = [
     logoObject: "object-contain",
     ...RED_THEME,
     reels: [
-      { id: "DRzkGOajB61", title: "Study in the UK - Requirements & Application Process", category: "promo" },
-      { id: "DR92zLBjFuD", title: "Student Visa Approval Success Story", category: "bts" },
-      { id: "DSxjZlDjIP2", title: "Why Choose Flight Education Consultants?", category: "promo" },
-      { id: "DSzjbp1jNRO", title: "Study in Australia - Intake Queries", category: "qa" },
-      { id: "DS2WLYfDCtw", title: "Canada Student Visa Updates 2026", category: "promo" },
-      { id: "DS5KtyIjH32", title: "Behind the Scenes at Flight Education Office", category: "bts" },
-      { id: "DS-JxFuDLkU", title: "Student Q&A: IELTS & English Requirements", category: "qa" },
-      { id: "DTIhzGMDBhZ", title: "Scholarship Opportunities in Europe", category: "promo" },
-      { id: "DTS080CDPdo", title: "Success Story - Visa Approved in 10 Days", category: "bts" },
-      { id: "DTX-h2VDHlZ", title: "Q&A: Cost of Living in Australia & UK", category: "qa" },
-      { id: "DTsk9O-DFbR", title: "Study in USA - Step-by-Step Guide", category: "promo" },
-      { id: "DTvLIgrjE0o", title: "Behind the scenes with our visa consultants", category: "bts" },
-      { id: "DT8BsPODMFA", title: "Q&A: Academic Gap Acceptance Rules", category: "qa" },
-      { id: "DUBLV3CjGCZ", title: "Study in Sweden & Germany - Free Education?", category: "promo" },
-      { id: "DUV4deHDBLT", title: "Student Review - Flight Education Experience", category: "bts" },
-      { id: "DUgHbrYjMPy", title: "Q&A: Blocked Account for Germany", category: "qa" },
-      { id: "DUtK9QQjJIn", title: "How to Apply for UK Dependents Visa", category: "promo" },
-      { id: "DU-69DRDc06", title: "Behind the scenes of our Pre-departure Seminar", category: "bts" },
-      { id: "DVOcLT7jEzV", title: "Q&A: Post Study Work Visa Options", category: "qa" },
-      { id: "DVTksHnjoJX", title: "Flight Education Consultants Promotional Tour", category: "promo" },
+      { id: "DRzkGOajB61", title: "University Lies You Have Been Told", category: "promo" },
+      { id: "DR92zLBjFuD", title: "Your Friend Said Studying in Canada Is Easy", category: "promo" },
+      { id: "DSxjZlDjIP2", title: "Why Pakistani Students Can't Get Into Ivies - Ivy Myths", category: "promo" },
+      { id: "DSzjbp1jNRO", title: "Green Flags Ivy League Officers Love", category: "promo" },
+      { id: "DS2WLYfDCtw", title: "Your Grades Are Not That Important - Ivy League Tier List", category: "promo" },
+      { id: "DS5KtyIjH32", title: "Your Parents Are the Reason You're Never Going Abroad", category: "promo" },
+      { id: "DS-JxFuDLkU", title: "Ivy League vs Top 100 Universities - Part 1", category: "promo" },
+      { id: "DTIhzGMDBhZ", title: "SAT Strategy in 30 Seconds", category: "promo" },
+      { id: "DTS080CDPdo", title: "Ivy League vs Top 100 Universities - Classroom Culture", category: "promo" },
+      { id: "DTX-h2VDHlZ", title: "Performative or Not Performative? Ivy League Edition", category: "promo" },
+      { id: "DTsk9O-DFbR", title: "Ivy League Extracurriculars in 30 Seconds", category: "promo" },
+      { id: "DTvLIgrjE0o", title: "Do Sports Still Matter in Top Universities?", category: "qa" },
+      { id: "DT8BsPODMFA", title: "Sorry, Your Extracurriculars Are Worthless - Tier List", category: "promo" },
+      { id: "DUBLV3CjGCZ", title: "Why Pakistani Students Can't Get Into Ivies - Ivy Myths (Repost)", category: "promo" },
+      { id: "DUV4deHDBLT", title: "What Is Your Dream University?", category: "qa" },
+      { id: "DUgHbrYjMPy", title: "Would You Take a Gap Year If Your Parents Allowed It?", category: "qa" },
+      { id: "DUtK9QQjJIn", title: "Is It Viable to Do a Bachelor's in Pakistan?", category: "qa" },
+      { id: "DU-69DRDc06", title: "Ivy League vs Top 100 Universities - Classroom Culture (Repost)", category: "promo" },
+      { id: "DVOcLT7jEzV", title: "Your BBA Degree Is Killing You - Career Path Tier List", category: "promo" },
+      { id: "DVTksHnjoJX", title: "Pakistanis Have Canada All Wrong", category: "promo" },
     ],
   },
   {
@@ -634,5 +635,52 @@ export const CLIENT_LOGOS = [
   { name: "Marshall Ahmad", path: "/logo_marshall.jpg", role: "Single Launch Campaign", desc: "Transition reels and behind-the-scenes content for the single 'Lutteya'.", caseStudy: "marshall" },
   { name: "Asma Tariq Studio", path: "/logo_asmatariq.png", role: "Studio Space Campaign", desc: "Reels driving bookings for shoots, productions and creative events.", caseStudy: "asmatariq" },
   { name: "Nail Art by Afsana", path: "/logo_afsana.jpg", role: "Beauty Studio Branding", desc: "Brand identity, price and booking content, and WhatsApp booking ads.", caseStudy: "afsana" },
-  { name: "Flight Education Consultants", path: "/logo_flight.jpg", role: "Global Student Placement", desc: "Country guides, success stories and visa Q&A content.", caseStudy: "flight" },
+  { name: "Flight Education Consultants", path: "/logo_flight.jpg", role: "Global Student Placement", desc: "Ivy League advice, study-abroad myths and student interviews.", caseStudy: "flight" },
 ];
+
+/**
+ * "Our Best Work" (/portfolio/our-best-work): reels picked by the owner, in
+ * display order. Titles come from each case study, so edit those there.
+ */
+export const BEST_WORK_PATH = "/portfolio/our-best-work";
+
+const BEST_WORK_PICKS: { client: string; reelIds: string[] }[] = [
+  {
+    client: "flight",
+    reelIds: ["DSzjbp1jNRO", "DS2WLYfDCtw", "DVOcLT7jEzV", "DTsk9O-DFbR", "DTX-h2VDHlZ", "DRzkGOajB61"],
+  },
+  {
+    client: "asmatariq",
+    reelIds: ["DTnMrZCDPBo", "DTiX3vMjIA3", "DRryuxiDG5H", "DSfVt1QjGwp", "DTVK-UiDIlc", "DUqfaU3jDzK"],
+  },
+];
+
+export interface BestWorkReel {
+  id: string;
+  title: string;
+  thumbnail: string;
+}
+
+export interface BestWorkGroup {
+  clientId: string;
+  clientName: string;
+  clientCategory: string;
+  reels: BestWorkReel[];
+}
+
+export const bestWork = (): BestWorkGroup[] =>
+  BEST_WORK_PICKS.flatMap(({ client, reelIds }) => {
+    const c = getCaseStudy(client);
+    if (!c) return [];
+    return [
+      {
+        clientId: c.id,
+        clientName: c.name,
+        clientCategory: c.category,
+        reels: reelIds.flatMap((id) => {
+          const reel = c.reels?.find((r) => r.id === id);
+          return reel ? [{ id, title: reel.title, thumbnail: `/thumbnails/${c.id}/${id}.jpg` }] : [];
+        }),
+      },
+    ];
+  });
