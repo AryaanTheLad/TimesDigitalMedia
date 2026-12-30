@@ -27,7 +27,7 @@ const SOCIAL_ICONS: Record<string, React.ReactNode> = {
 
 const COMPANY_LINKS = [
   { label: "About", href: "/about" },
-  { label: "Case Studies", href: "/portfolio" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Industries", href: "/industries" },
   { label: "Pricing", href: "/pricing" },
   { label: "Media Network", href: "/media-network" },

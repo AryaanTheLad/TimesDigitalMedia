@@ -16,7 +16,7 @@ export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, 
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "Case Studies", path: "/portfolio" },
+  { name: "Portfolio", path: "/portfolio" },
 ];
 
 export default function PortfolioPage() {

@@ -6,7 +6,7 @@ import { Pause, Play } from "lucide-react";
 import { HERO_CLIPS } from "@/data/heroClips";
 
 /**
- * The edit timeline under the hero. Two copies of the same strip sit on top of each
+ * The edit timeline at the top of the Portfolio page. Two copies of the same strip sit on top of each
  * other: ungraded footage below, finished ads above, clipped at the playhead.
  * Clips drift through the red line and come out finished; the pointer (or a
  * sideways finger) moves the line.
@@ -16,7 +16,7 @@ const DRIFT = 34; // px per second
 const Track = memo(function Track({ live }: { live: boolean }) {
   // The list is rendered twice so the strip can loop without a seam.
   return [0, 1].map((copy) => (
-    <ul key={copy} aria-hidden={!live || copy === 1 ? true : undefined} className="flex h-full shrink-0 gap-1.5 pr-1.5">
+    <ul key={copy} aria-hidden={!live || copy === 1 ? true : undefined} className="flex h-(--h) shrink-0 gap-1.5 pr-1.5">
       {HERO_CLIPS.map((clip, i) => {
         const src = `/strip/${clip.file}${live ? "" : "-raw"}.webp`;
         const media = (
@@ -25,7 +25,7 @@ const Track = memo(function Track({ live }: { live: boolean }) {
           <img src={src} alt="" draggable={false} loading={copy === 0 && i < 8 ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover" />
         );
         return (
-          <li key={clip.file} className="relative h-full overflow-hidden rounded-[3px] bg-zinc-800" style={{ aspectRatio: clip.ratio }}>
+          <li key={clip.file} className="relative h-(--h) shrink-0 overflow-hidden rounded-[3px] bg-zinc-800" style={{ width: `calc(var(--h) * ${clip.ratio})` }}>
             {live ? (
               <Link href={`/portfolio/${clip.caseStudy}`} prefetch={false} tabIndex={copy === 1 ? -1 : undefined} className="block h-full focus-visible:outline-offset-[-4px]">
                 {media}
@@ -47,7 +47,7 @@ const Track = memo(function Track({ live }: { live: boolean }) {
   ));
 });
 
-export default function CutStrip() {
+export default function CutStrip({ className }: { className?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const rawTrack = useRef<HTMLDivElement>(null);
   const liveTrack = useRef<HTMLDivElement>(null);
@@ -150,9 +150,8 @@ export default function CutStrip() {
   };
 
   return (
-    <section aria-label="Client work: raw footage and the finished ad" className="relative pb-12 md:pb-16">
-      <div className="xl:max-w-7xl xl:mx-auto xl:px-12">
-        <div ref={root} className="relative flex h-[360px] md:h-[440px] touch-pan-y flex-col select-none overflow-hidden bg-[#09090b] pt-3 xl:rounded-[32px] [contain:paint] [--p:62%]">
+    <section aria-label="Client work: raw footage and the finished ad" className={className}>
+        <div ref={root} className="relative touch-pan-y select-none overflow-hidden rounded-3xl bg-[#09090b] pt-3 [--h:304px] md:[--h:384px] [--p:62%]">
       {/* Ruler, with what sits either side of the playhead */}
       <div className="relative h-11 shrink-0 text-white/25">
         <div className="ruler absolute inset-x-0 bottom-0" aria-hidden="true" />
@@ -160,7 +159,7 @@ export default function CutStrip() {
         <p className="absolute top-0 left-[calc(var(--p)+16px)] whitespace-nowrap text-[15px] font-medium text-white/65">Raw footage</p>
       </div>
 
-      <div className="relative flex-1">
+      <div className="relative h-(--h)">
         <div aria-hidden="true" className="absolute inset-0">
           <div ref={rawTrack} className="absolute inset-y-0 left-0 flex w-max will-change-transform"><Track live={false} /></div>
         </div>
@@ -179,7 +178,6 @@ export default function CutStrip() {
         {paused ? <Play className="h-4 w-4 fill-current" aria-hidden="true" /> : <Pause className="h-4 w-4 fill-current" aria-hidden="true" />}
         {paused ? "Play" : "Pause"}
       </button>
-    </div>
       </div>
     </section>
   );

@@ -81,7 +81,7 @@ export default function Clients() {
               href="/portfolio"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#09090b] hover:bg-[#E8000E] transition-colors shadow-sm"
             >
-              View case studies
+              View our portfolio
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </motion.div>

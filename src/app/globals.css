@@ -254,10 +254,14 @@ html.is-scrolling .bg-glow-orb { animation-play-state: paused; }
 .rise-in-card { animation: rise-in-card 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
 .bar-in { animation: bar-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .nav-in { animation: nav-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.page-in { animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .scroll-cue { animation: scroll-cue 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .rise-in, .rise-in-card, .bar-in, .nav-in, .scroll-cue { animation: none; }
+  .rise-in, .rise-in-card, .bar-in, .nav-in, .page-in, .scroll-cue { animation: none; }
 }
+/* Going back shows the page as it was left, with nothing replaying */
+.no-entrance :is(.rise-in, .rise-in-card, .bar-in, .nav-in, .page-in, .reveal) { animation: none; }
+.no-entrance .reveal { opacity: 1; }
 
 /* Sections that fade in once, just as they enter. The class is only added, never
    removed, so nothing that has appeared can disappear again. */

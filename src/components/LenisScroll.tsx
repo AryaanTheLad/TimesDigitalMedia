@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { DEBUG_TOGGLES } from "../app/debug-toggles";
+
+/** Layout effects only exist in the browser. */
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export default function LenisScroll() {
   const pathname = usePathname();
@@ -53,12 +56,55 @@ export default function LenisScroll() {
     };
   }, []);
 
+  // Back and forward return to the exact spot the visitor left. Without this the
+  // browser restores the spot, the glide pulls away from it, and the page looks frozen.
+  const path = useRef<string | null>(null);
+  const spots = useRef(new Map<string, number>());
+  const goingBack = useRef(false);
+
   useEffect(() => {
-    // Scroll to top immediately on route change
-    window.scrollTo(0, 0);
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    }
+    const remember = () => {
+      if (path.current && !goingBack.current) spots.current.set(path.current, window.scrollY);
+    };
+    const onPop = () => {
+      if (window.location.pathname === path.current) return; // only a # change
+      goingBack.current = true;
+      // The page being returned to is already known: show it without replaying entrances.
+      document.documentElement.classList.add("no-entrance");
+    };
+    window.addEventListener("scroll", remember, { passive: true });
+    window.addEventListener("popstate", onPop);
+    return () => {
+      window.removeEventListener("scroll", remember);
+      window.removeEventListener("popstate", onPop);
+    };
+  }, []);
+
+  useBrowserLayoutEffect(() => {
+    const first = path.current === null;
+    if (path.current === pathname) return;
+    path.current = pathname;
+    if (first) return; // a fresh load keeps the browser's own position
+
+    const back = goingBack.current;
+    if (!back) document.documentElement.classList.remove("no-entrance");
+    if (!back && window.location.hash) return;
+    const y = back ? (spots.current.get(pathname) ?? 0) : 0;
+    const place = () => {
+      const lenis = lenisRef.current;
+      if (lenis) {
+        lenis.start();
+        lenis.resize();
+        lenis.scrollTo(y, { immediate: true, force: true });
+      } else window.scrollTo(0, y);
+    };
+    place();
+    // Once more after the router and the browser have finished their own restoring.
+    const frame = requestAnimationFrame(() => {
+      place();
+      goingBack.current = false;
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   return null;

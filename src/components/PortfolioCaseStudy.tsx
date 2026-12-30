@@ -51,7 +51,7 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
     return (
       <div className="py-24 text-center">
         <h2 className="text-xl font-bold text-zinc-800">Campaign Not Found</h2>
-        <Link prefetch={false} href="/portfolio" className="text-red-650 font-bold underline mt-2 block">
+        <Link href="/portfolio" className="text-red-650 font-bold underline mt-2 block">
           Back to Portfolio
         </Link>
       </div>
@@ -59,16 +59,12 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="max-w-6xl mx-auto px-6 md:px-12 py-16 bg-white"
+    <div
+      className="page-in max-w-6xl mx-auto px-6 md:px-12 py-16 bg-white"
     >
       {/* Back Navigation Bar */}
       <div className="flex items-center justify-between pb-6 mb-8 border-b border-zinc-200">
         <Link
-          prefetch={false}
           href="/portfolio"
           className="group flex items-center gap-2 text-xs font-bold text-zinc-500 hover:text-black transition-colors"
         >
@@ -713,6 +709,6 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }

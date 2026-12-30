@@ -37,7 +37,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
 
   const crumbs = [
     { name: "Home", path: "/" },
-    { name: "Case Studies", path: "/portfolio" },
+    { name: "Portfolio", path: "/portfolio" },
     { name: c.name, path: `/portfolio/${c.id}` },
   ];
 

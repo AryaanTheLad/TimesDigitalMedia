@@ -23,7 +23,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[calc(100svh-10rem)] flex items-center justify-center pt-32 pb-24 overflow-hidden bg-transparent"
+      className="relative min-h-screen flex items-center justify-center pt-32 pb-24 overflow-hidden bg-transparent"
     >
       {/* Technical Background Vector Assets */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">

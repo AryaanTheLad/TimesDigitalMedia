@@ -9,7 +9,7 @@ import { trackCta } from "@/lib/analytics";
 
 const NAV_LINKS = [
   { label: "Services", href: "/services" },
-  { label: "Results", href: "/portfolio" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Industries", href: "/industries" },
   { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
