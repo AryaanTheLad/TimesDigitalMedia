@@ -29,6 +29,19 @@ export interface ArticleMeta {
 
 export const ARTICLES: ArticleMeta[] = [
   {
+    slug: "ramadan-eid-2027-marketing-pakistan",
+    title: "Ramadan and Eid 2027: when to run ads and what to post",
+    seoTitle: "Ramadan & Eid 2027 Marketing Plan for Pakistan",
+    description:
+      "A dated plan for Pakistani businesses: when to test, when to spend, what to post each week, how to split the budget, and WhatsApp messages to copy.",
+    category: "strategy",
+    primaryKeyword: "ramadan marketing pakistan 2027",
+    datePublished: "2027-01-07",
+    dateModified: "2027-01-07",
+    readingMinutes: 7,
+    services: ["meta-ads", "content-creation"],
+  },
+  {
     slug: "facebook-ads-cost-pakistan",
     title: "How much do Facebook ads cost in Pakistan?",
     seoTitle: "Facebook Ads Cost in Pakistan: Real PKR Figures",

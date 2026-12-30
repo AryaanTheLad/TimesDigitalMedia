@@ -40,12 +40,9 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.nav
+      <nav
         aria-label="Main"
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`nav-in fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
             ? "py-4 bg-white/80 backdrop-blur-xl border-b border-zinc-200/80 shadow-sm"
             : "py-5 bg-white/90 backdrop-blur-xl border-b border-zinc-200"
@@ -107,7 +104,7 @@ export default function Navbar() {
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>

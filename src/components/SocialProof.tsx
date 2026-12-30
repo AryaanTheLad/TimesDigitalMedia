@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
+import ZoomImage from "./ZoomImage";
 import { ADS_PROOF, INSIGHT_SCREENSHOTS, STATS_SOURCE } from "@/data/stats";
 
 interface MetricCardItem {
@@ -98,15 +99,17 @@ function MetricCard({ item, index, itemVariants }: { item: MetricCardItem; index
           {/* Screenshot Content */}
           <div className={`relative w-full ${item.aspectClass || 'h-[200px]'} bg-[#FAF8F5]/80 p-3 flex items-center justify-center`}>
             <div className="relative w-full h-full rounded-lg overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-              <Image
-                src={item.imagePath}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 768px) 95vw, 30vw"
-                className="object-contain p-1"
-                quality={95}
-                unoptimized
-              />
+              <ZoomImage src={item.imagePath} alt={item.alt} title={item.title} className="absolute inset-0 block h-full w-full">
+                <Image
+                  src={item.imagePath}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 768px) 95vw, 30vw"
+                  className="object-contain p-1"
+                  quality={95}
+                  unoptimized
+                />
+              </ZoomImage>
             </div>
           </div>
         </div>
@@ -229,15 +232,17 @@ function HeroMetricCard({ item, itemVariants }: { item: MetricCardItem; itemVari
             {/* Screenshot Content */}
             <div className="relative w-full h-[200px] sm:h-[240px] bg-[#FAF8F5]/80 p-3 flex items-center justify-center">
               <div className="relative w-full h-full rounded-lg overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-                <Image
-                  src={item.imagePath}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 768px) 95vw, 45vw"
-                  className="object-contain p-1"
-                  quality={95}
-                  unoptimized
-                />
+                <ZoomImage src={item.imagePath} alt={item.alt} title={item.title} className="absolute inset-0 block h-full w-full">
+                  <Image
+                    src={item.imagePath}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 768px) 95vw, 45vw"
+                    className="object-contain p-1"
+                    quality={95}
+                    unoptimized
+                  />
+                </ZoomImage>
               </div>
             </div>
           </div>

@@ -3,9 +3,10 @@
 import { motion } from "framer-motion";
 import { ArrowUp, Mail, Phone, MessageCircle } from "lucide-react";
 import Link from "next/link";
-import { ENTITY, SITE, SOCIALS, NETWORK_PROPERTIES, whatsappHref } from "@/data/site";
+import WhatsAppLink from "./WhatsAppLink";
+import { ENTITY, SITE, SOCIALS, NETWORK_PROPERTIES } from "@/data/site";
 import { SERVICES } from "@/data/services";
-import { handlePhoneClick, trackCta, trackEmailClick, trackWhatsAppClick } from "@/lib/analytics";
+import { handlePhoneClick, trackCta, trackEmailClick } from "@/lib/analytics";
 
 const SOCIAL_ICONS: Record<string, React.ReactNode> = {
   facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
@@ -83,15 +84,12 @@ export default function Footer() {
                 Get My Free Growth Audit
               </Link>
             </motion.div>
-            <a
-              href={whatsappHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsAppClick("footer_cta")}
+            <WhatsAppLink
+              location="footer_cta"
               className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-xs font-bold uppercase tracking-wider text-white border border-zinc-700 hover:border-white transition-colors"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp us
-            </a>
+            </WhatsAppLink>
           </div>
         </div>
       </div>

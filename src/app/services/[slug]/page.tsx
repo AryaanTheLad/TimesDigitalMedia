@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ServiceProof from "@/components/ServiceProof";
 import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
 import CtaBand from "@/components/CtaBand";
@@ -78,6 +79,8 @@ export default async function ServicePage({ params }: PageProps) {
             </Link>
           </div>
         </PageHeader>
+
+        <ServiceProof slug={service.slug} />
 
         {/* Who it's for + what you get */}
         <section className="py-12 md:py-16">

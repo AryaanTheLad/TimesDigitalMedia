@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Layers, Play } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import ZoomImage from "./ZoomImage";
 import { getCaseStudy } from "@/data/caseStudies";
 import { getService } from "@/data/services";
 import { trackCta } from "@/lib/analytics";
@@ -371,11 +372,11 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                   </span>
                 </figcaption>
 
-                <button
-                  type="button"
-                  aria-label={`Enlarge screenshot: ${shot.title}`}
-                  onClick={() => setLightboxImage(shot.src)}
-                  className="group relative block w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 cursor-zoom-in"
+                <ZoomImage
+                  src={shot.src}
+                  alt={shot.alt}
+                  title={shot.title}
+                  className="group relative block w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50"
                 >
                   <span className="flex items-center gap-1.5 px-3 py-2 border-b border-zinc-200/70 bg-zinc-100/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />
@@ -392,7 +393,7 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                     quality={90}
                     unoptimized
                   />
-                </button>
+                </ZoomImage>
 
                 <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed font-medium">{shot.caption}</p>
                 <ul className="flex flex-wrap gap-2">

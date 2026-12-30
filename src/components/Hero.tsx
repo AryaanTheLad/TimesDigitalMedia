@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { HERO_PROOF } from "@/data/stats";
 import WhatsAppLink from "@/components/WhatsAppLink";
@@ -19,25 +18,6 @@ export default function Hero() {
     } else {
       window.scrollTo({ top: targetPosition, behavior: "smooth" });
     }
-  };
-
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.05,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
-    },
   };
 
   return (
@@ -68,43 +48,40 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
         
         {/* ─── Left Column: Headline & Action Controls ─── */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
+        <div
           className="lg:col-span-7 flex flex-col items-start text-left gap-6"
         >
           {/* Tagline Indicator */}
-          <motion.div
-            variants={itemVariants}
-            className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#E8000E]"
+          <div
+            style={{ animationDelay: "0.05s" }}
+            className="rise-in flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#E8000E]"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#E8000E] animate-pulse" />
             <span>Digital Marketing Agency · Lahore, Pakistan</span>
-          </motion.div>
+          </div>
 
           {/* Heading */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-4xl sm:text-5xl lg:text-[56px] font-black font-body tracking-tight text-[#09090b] leading-[1.08]"
+          <h1
+            style={{ animationDelay: "0.15s" }}
+            className="rise-in text-4xl sm:text-5xl lg:text-[56px] font-black font-body tracking-tight text-[#09090b] leading-[1.08]"
           >
             Marketing you can measure. <span className="block text-[#E8000E] text-balance">Results you can see in 30 days.</span>
-          </motion.h1>
+          </h1>
 
           {/* Subtitle */}
-          <motion.p
-            variants={itemVariants}
-            className="text-sm sm:text-base text-[#57534E] max-w-lg leading-relaxed font-body font-medium"
+          <p
+            style={{ animationDelay: "0.25s" }}
+            className="rise-in text-sm sm:text-base text-[#57534E] max-w-lg leading-relaxed font-body font-medium"
           >
             We run your Meta, Google and YouTube ads and report what every lead and sale costs. You keep your ad account and see every rupee.
-          </motion.p>
+          </p>
 
           {/* CTA Buttons */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mt-2"
+          <div
+            style={{ animationDelay: "0.35s" }}
+            className="rise-in flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mt-2"
           >
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+            <div className="transition-transform duration-200 ease-out hover:scale-[1.02] active:scale-[0.98]">
               <a
                 href="#audit"
                 onClick={(e) => { trackCta("free_growth_audit", "hero"); handleSmoothScroll(e); }}
@@ -113,30 +90,27 @@ export default function Hero() {
                 <span>Get My Free Growth Audit</span>
                 <ArrowRight className="w-4 h-4 text-white" />
               </a>
-            </motion.div>
+            </div>
             <WhatsAppLink
               location="hero"
               className="text-sm font-bold text-[#09090b] underline decoration-stone-300 underline-offset-4 hover:decoration-[#E8000E] transition-colors min-h-[44px] inline-flex items-center"
             >
               or message us on WhatsApp
             </WhatsAppLink>
-          </motion.div>
+          </div>
 
           {/* Micro-trust line */}
-          <motion.p
-            variants={itemVariants}
-            className="text-xs text-stone-500 font-medium font-body"
+          <p
+            style={{ animationDelay: "0.45s" }}
+            className="rise-in text-xs text-stone-500 font-medium font-body"
           >
             Trusted by WWF Pakistan, Zameen.com, Ibadat University &amp; more.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* ─── Right Column: one client result (figures in HERO_PROOF) ─── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] as [number, number, number, number], delay: 0.2 }}
-          className="lg:col-span-5 w-full"
+        <div
+          className="rise-in-card lg:col-span-5 w-full"
         >
           <div className="w-full max-w-lg lg:ml-auto rounded-[32px] bg-[#09090b] p-8 sm:p-10 shadow-2xl border border-zinc-800 flex flex-col gap-8">
             <span className="text-[10px] text-zinc-500 font-mono font-bold tracking-widest uppercase">
@@ -156,11 +130,9 @@ export default function Hero() {
                     <span className="text-white">{bar.value}</span>
                   </div>
                   <div className="h-2 rounded-full bg-zinc-800 overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${(bar.amount / HERO_PROOF.roas.revenue.amount) * 100}%` }}
-                      transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.6 + i * 0.2 }}
-                      className={`h-full rounded-full ${i === 0 ? "bg-zinc-500" : "bg-[#E8000E]"}`}
+                    <div
+                      style={{ width: `${(bar.amount / HERO_PROOF.roas.revenue.amount) * 100}%`, animationDelay: `${0.6 + i * 0.2}s` }}
+                      className={`bar-in h-full rounded-full ${i === 0 ? "bg-zinc-500" : "bg-[#E8000E]"}`}
                     />
                   </div>
                 </div>
@@ -187,17 +159,15 @@ export default function Hero() {
               <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Editorial Scroll Cue */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none">
         <span className="text-[8px] font-mono tracking-widest uppercase text-stone-500">Scroll</span>
         <div className="w-[1px] h-12 bg-stone-300 relative overflow-hidden">
-          <motion.div
-            animate={{ y: ["-100%", "100%"] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-0 left-0 w-full h-4 bg-[#E8000E]"
+          <div
+            className="scroll-cue absolute top-0 left-0 w-full h-4 bg-[#E8000E]"
           />
         </div>
       </div>

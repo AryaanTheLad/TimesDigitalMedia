@@ -24,6 +24,12 @@ export default function Contact() {
     () => "",
   );
   const selectedPackage = PACKAGE_LABELS[packageParam] ?? "";
+  const whatsappText =
+    packageParam === "international"
+      ? "Hi, I'm outside Pakistan and I'd like your international pricing."
+      : selectedPackage
+        ? `Hi, I'm looking at the ${selectedPackage}${/package$/i.test(selectedPackage) ? "" : " package"}.`
+        : "Hi, I'd like to talk about marketing for my business.";
   const [submitError, setSubmitError] = useState(false);
 
   // Form State
@@ -137,7 +143,7 @@ export default function Contact() {
 
               {/* WhatsApp Card */}
               <a 
-                href={whatsappHref("Hey, I am interested in your digital marketing services")}
+                href={whatsappHref(whatsappText)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick("contact_page")}
@@ -243,14 +249,13 @@ export default function Contact() {
 
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="adSpend" className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
-                      Monthly ad budget
+                      Monthly ad budget (Optional)
                     </label>
                     <div className="relative w-full">
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-extrabold text-zinc-500 select-none" aria-hidden="true">
                         Rs
                       </span>
                       <input
-                        required
                         type="text"
                         id="adSpend"
                         value={adSpend}
@@ -294,7 +299,7 @@ export default function Contact() {
                     <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 font-medium">
                       Sorry, your message didn&apos;t send. Please try again, or email{" "}
                       <a href={`mailto:${SITE.email}`} className="font-bold underline">{SITE.email}</a> or{" "}
-                      <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="font-bold underline">WhatsApp us</a>.
+                      <a href={whatsappHref("Hi, I tried to send you a message on your website.")} target="_blank" rel="noopener noreferrer" className="font-bold underline">WhatsApp us</a>.
                     </p>
                   )}
 

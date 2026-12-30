@@ -239,3 +239,20 @@
 .article-prose .table-wrap { overflow-x: auto; }
 .article-prose blockquote { border-left: 4px solid #E8000E; padding-left: 1em; color: #44403c; }
 .article-prose sup a { text-decoration: none; font-size: 0.75em; color: #E8000E; }
+
+/* ─── Entrance motion ─────────────────────────────────────────────────────────
+   Runs in CSS so it starts with the first paint instead of waiting for
+   JavaScript. Same timing and easing as the framer-motion version it replaced. */
+@keyframes rise-in { from { opacity: 0.01; transform: translateY(15px); } }
+@keyframes rise-in-card { from { opacity: 0.01; transform: translateY(20px); } }
+@keyframes bar-in { from { transform: translateX(-100%); } }
+@keyframes nav-in { from { opacity: 0; transform: translateY(-100px); } }
+@keyframes scroll-cue { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.rise-in { animation: rise-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.rise-in-card { animation: rise-in-card 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+.bar-in { animation: bar-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nav-in { animation: nav-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.scroll-cue { animation: scroll-cue 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .rise-in-card, .bar-in, .nav-in, .scroll-cue { animation: none; }
+}
