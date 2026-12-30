@@ -46,7 +46,7 @@ export default async function IndustryPage({ params }: PageProps) {
       <main className="flex-1 w-full bg-transparent pt-24">
         <PageHeader crumbs={crumbs} eyebrow={ind.name} title={ind.h1} lead={ind.intro} />
 
-        <section className="py-10 md:py-14">
+        <section className="py-12 md:py-16">
           <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
               <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b]">What makes it hard</h2>

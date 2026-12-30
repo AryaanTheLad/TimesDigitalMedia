@@ -53,7 +53,7 @@ export default function FreeGrowthAuditPage() {
 
         <AuditForm />
 
-        <section className="py-10 md:py-14 border-t border-stone-100">
+        <section className="py-12 md:py-16 border-t border-stone-100">
           <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5">
               <span className="text-[9px] font-mono tracking-widest uppercase text-stone-500">What you get</span>

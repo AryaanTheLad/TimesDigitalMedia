@@ -44,7 +44,7 @@ export default async function AuthorPage({ params }: PageProps) {
         <PageHeader crumbs={crumbs} eyebrow="Author" title={AUTHOR.name} lead={AUTHOR.bio}>
           <Placeholder>[[TODO: add named authors with photo, role, experience and LinkedIn; switch BlogPosting author to Person]]</Placeholder>
         </PageHeader>
-        <section className="py-10 md:py-14">
+        <section className="py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-10">
             <div>
               <h2 className="text-xl font-black tracking-tight text-[#09090b]">How we write</h2>

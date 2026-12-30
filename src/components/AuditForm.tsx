@@ -516,7 +516,7 @@ export default function AuditForm() {
 
   /* ── FORM ─────────────────────────────────────────────────────── */
   return (
-    <section id="audit" className="relative py-8 md:py-12 bg-transparent border-t border-stone-100">
+    <section id="audit" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <motion.div
           variants={containerVariants}

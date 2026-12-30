@@ -6,9 +6,9 @@ import { getCaseStudy } from "@/data/caseStudies";
 /** Homepage links into the /industries pages, each backed by real client work. */
 export default function IndustriesStrip() {
   return (
-    <section id="industries" className="relative py-10 md:py-16 bg-transparent border-t border-stone-100">
+    <section id="industries" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div className="mb-10 flex flex-col items-start max-w-3xl">
+        <div className="mb-10 md:mb-12 flex flex-col items-start max-w-3xl">
           <span className="text-[9px] font-mono tracking-widest uppercase text-stone-500">05 / Industries</span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-[#09090b] leading-[1.05] mt-4">
             Built for how your customers buy

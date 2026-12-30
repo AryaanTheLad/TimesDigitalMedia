@@ -12,7 +12,7 @@ import { breadcrumbNode, graph, servicesListNode, webPageNode } from "@/lib/sche
 
 const TITLE = "Digital Marketing Services in Pakistan";
 const DESCRIPTION =
-  "Meta Ads, Google Ads, YouTube Ads, lead generation, reels, social media, web development and SEO from Times Digital Media, a Lahore performance marketing agency.";
+  "Meta Ads, Google Ads, YouTube Ads, lead generation, reels, social media, web development and SEO from Times Digital Media, a digital marketing agency in Lahore.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/services" });
 
@@ -31,10 +31,10 @@ export default function ServicesHubPage() {
           crumbs={crumbs}
           eyebrow="Services"
           title="Paid ads, content and the systems behind them."
-          lead={`Times Digital Media runs Meta, Google and YouTube advertising, lead generation and short-form content for businesses in Pakistan and abroad, then amplifies results across our own media network of ${NETWORK_STATS.followers.display} followers. Pick a service below or start with a free audit.`}
+          lead={`Times Digital Media runs Meta, Google and YouTube advertising, lead generation and short-form content for businesses in Pakistan, then amplifies results across our own media network of ${NETWORK_STATS.followers.display} followers. Pick a service below or start with a free audit.`}
         />
 
-        <section className="py-10 md:py-14">
+        <section className="py-12 md:py-16">
           <div className="max-w-7xl mx-auto px-6 md:px-12">
             <ol className="border-t border-stone-200">
               {SERVICES.map((s, i) => (

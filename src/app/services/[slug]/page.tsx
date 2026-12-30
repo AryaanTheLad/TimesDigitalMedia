@@ -80,7 +80,7 @@ export default async function ServicePage({ params }: PageProps) {
         </PageHeader>
 
         {/* Who it's for + what you get */}
-        <section className="py-10 md:py-14">
+        <section className="py-12 md:py-16">
           <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5">
               <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b]">Who it&apos;s for</h2>
@@ -108,7 +108,7 @@ export default async function ServicePage({ params }: PageProps) {
         </section>
 
         {/* Process */}
-        <section className="py-10 md:py-14 border-t border-stone-100">
+        <section className="py-12 md:py-16 border-t border-stone-100">
           <div className="max-w-7xl mx-auto px-6 md:px-12">
             <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b]">How we work</h2>
             <ol className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -124,7 +124,7 @@ export default async function ServicePage({ params }: PageProps) {
         </section>
 
         {/* Pricing summary */}
-        <section className="py-10 md:py-14 border-t border-stone-100">
+        <section className="py-12 md:py-16 border-t border-stone-100">
           <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
               <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b]">What it costs</h2>
@@ -135,7 +135,7 @@ export default async function ServicePage({ params }: PageProps) {
                     {pricedPackages.map((p, i) => (
                       <span key={p.id}>
                         {i > 0 && " and "}
-                        <strong className="text-[#09090b]">{p.name}</strong> (from {p.priceLabel}/month)
+                        <strong className="text-[#09090b]">{p.name}</strong> ({p.priceLabel} a month)
                       </span>
                     ))}
                     , and can also be scoped as a custom package.
@@ -144,7 +144,7 @@ export default async function ServicePage({ params }: PageProps) {
                   <>{service.shortName} is scoped as a custom package after a discovery consultation.</>
                 )}{" "}
                 {service.packageNote && `${service.packageNote} `}
-                {PRICING_NOTES.flexible} {PRICING_NOTES.taxInclusive} {AD_SPEND_NOTE}
+                {PRICING_NOTES.taxInclusive} {AD_SPEND_NOTE}
               </p>
             </div>
             <div className="lg:col-span-5 lg:text-right">
@@ -158,7 +158,7 @@ export default async function ServicePage({ params }: PageProps) {
         <RelatedCaseStudies ids={service.caseStudies} heading={`${service.shortName} work`} />
 
         {industries.length > 0 && (
-          <section className="py-10 md:py-12 border-t border-stone-100">
+          <section className="py-12 md:py-16 border-t border-stone-100">
             <div className="max-w-7xl mx-auto px-6 md:px-12">
               <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b] mb-6">Industries</h2>
               <ul className="flex flex-wrap gap-3">
@@ -176,7 +176,7 @@ export default async function ServicePage({ params }: PageProps) {
 
         <RelatedArticles slugs={service.articles} heading={`${service.shortName} guides`} />
 
-        <section className="py-10 md:py-12 border-t border-stone-100">
+        <section className="py-12 md:py-16 border-t border-stone-100">
           <div className="max-w-4xl mx-auto px-6 md:px-12">
             <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b] mb-6">{service.shortName} questions</h2>
             <FAQList faqs={faqs} group={`${service.slug}-faq`} />

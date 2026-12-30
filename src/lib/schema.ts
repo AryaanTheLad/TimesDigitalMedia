@@ -15,7 +15,7 @@
  */
 
 import { ENTITY, SITE, SITE_URL, TDM_SAME_AS } from "@/data/site";
-import { PACKAGES } from "@/data/pricing";
+import { PACKAGES, PRICE_SPAN } from "@/data/pricing";
 import type { Service } from "@/data/services";
 import { SERVICES } from "@/data/services";
 import type { FAQ } from "@/data/faqs";
@@ -53,7 +53,7 @@ export function organizationNode(): JsonLdNode {
       { "@type": "Country", name: SITE.areaServed.country },
       ...SITE.areaServed.primary.map((city) => ({ "@type": "City", name: city })),
     ],
-    priceRange: "Rs 30,000–70,000 per month",
+    priceRange: `${PRICE_SPAN} per month`,
     currenciesAccepted: "PKR",
     contactPoint: [
       {
@@ -143,15 +143,13 @@ export function offerCatalogNode(): JsonLdNode {
     itemListElement: PACKAGES.filter((p) => p.price !== null).map((p) => ({
       "@type": "Offer",
       name: p.name,
-      description: `${p.summary} Starting price; adjustable to requirements. Ad spend not included.`,
+      description: `${p.summary} ${p.priceLabel} per month. Ad spend not included.`,
       url: `${SITE_URL}/pricing#${p.id}`,
-      priceCurrency: "PKR",
-      price: p.price,
       priceSpecification: {
         "@type": "UnitPriceSpecification",
-        price: p.price,
         priceCurrency: "PKR",
-        minPrice: p.price,
+        minPrice: p.price?.min,
+        maxPrice: p.price?.max,
         unitText: "MONTH",
         valueAddedTaxIncluded: true,
       },
@@ -161,7 +159,7 @@ export function offerCatalogNode(): JsonLdNode {
 }
 
 export function serviceNode(service: Service): JsonLdNode {
-  const prices = PACKAGES.filter((p) => service.includedIn.includes(p.id) && p.price !== null).map((p) => p.price as number);
+  const prices = PACKAGES.filter((p) => service.includedIn.includes(p.id) && p.price !== null).flatMap((p) => (p.price ? [p.price.min, p.price.max] : []));
   return {
     "@type": "Service",
     "@id": `${SITE_URL}/services/${service.slug}#service`,
@@ -178,7 +176,7 @@ export function serviceNode(service: Service): JsonLdNode {
             priceCurrency: "PKR",
             lowPrice: Math.min(...prices),
             highPrice: Math.max(...prices),
-            offerCount: prices.length,
+            offerCount: prices.length / 2,
             url: `${SITE_URL}/pricing`,
           },
         }

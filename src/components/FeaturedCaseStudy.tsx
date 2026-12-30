@@ -9,11 +9,11 @@ import { getCaseStudy } from "@/data/caseStudies";
  * Ads Manager figures. All numbers come from its caseStudies.ts entry.
  */
 
-// Ad-set test from the Afsana proof shots (cost per WhatsApp conversation).
+// Ad-set test from the Afsana proof shots (cost per WhatsApp lead).
 const AUDIENCE_TEST = [
-  { label: "Advantage+", cost: 177.99, chats: 23, note: "Winner" },
-  { label: "Detailed targeting", cost: 232.82, chats: 18, note: "Kept" },
-  { label: "Broad", cost: 371.8, chats: 3, note: "Switched off" },
+  { label: "Advantage+", cost: 177.99, leads: 23, note: "Winner" },
+  { label: "Detailed targeting", cost: 232.82, leads: 18, note: "Kept" },
+  { label: "Broad", cost: 371.8, leads: 3, note: "Switched off" },
 ];
 const MAX_COST = Math.max(...AUDIENCE_TEST.map((a) => a.cost));
 
@@ -23,7 +23,7 @@ export default function FeaturedCaseStudy() {
   const ads = (study.videos ?? []).slice(0, 3);
 
   return (
-    <section id="featured-case-study" className="relative py-10 md:py-16 bg-transparent border-t border-stone-100">
+    <section id="featured-case-study" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Story + numbers */}
@@ -32,7 +32,7 @@ export default function FeaturedCaseStudy() {
               02 / Featured case study · {study.category}
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-[#09090b] leading-[1.05]">
-              44 WhatsApp bookings in 30 days for {study.name}
+              44 WhatsApp leads in 30 days for {study.name}
             </h2>
 
             <dl className="flex flex-col gap-4 text-sm sm:text-base text-[#57534E] font-body font-medium leading-relaxed max-w-xl">
@@ -71,14 +71,14 @@ export default function FeaturedCaseStudy() {
             <figure className="rounded-[32px] border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
               <figcaption className="flex items-baseline justify-between gap-4 mb-6">
                 <span className="text-base font-black tracking-tight text-[#09090b]">Same ads, three audiences</span>
-                <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-stone-500">Cost per chat</span>
+                <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-stone-500">Cost per lead</span>
               </figcaption>
               <ul className="flex flex-col gap-4">
                 {AUDIENCE_TEST.map((a, i) => (
                   <li key={a.label}>
                     <div className="flex justify-between text-xs font-bold mb-1.5">
                       <span className="text-[#09090b]">
-                        {a.label} <span className="text-stone-500 font-medium">· {a.chats} chats · {a.note}</span>
+                        {a.label} <span className="text-stone-500 font-medium">· {a.leads} leads · {a.note}</span>
                       </span>
                       <span className="text-[#09090b]">Rs {a.cost.toFixed(2)}</span>
                     </div>
@@ -92,8 +92,7 @@ export default function FeaturedCaseStudy() {
                 ))}
               </ul>
               <p className="mt-5 text-xs text-[#57534E] font-medium leading-relaxed">
-                Budget moved to the cheapest audience and the broad set was switched off. That is the job: test, read the
-                numbers, move the money.
+                We moved the budget to the cheapest audience and switched the broad one off.
               </p>
             </figure>
 

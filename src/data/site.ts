@@ -33,7 +33,7 @@ export const SITE = {
     country: "Pakistan",
     countryCode: "PK",
   },
-  /** Markets served. International clients are served with separate pricing. */
+  /** Markets served. No clients abroad today (owner, Dec 2026); international work is quoted separately. */
   areaServed: {
     primary: ["Lahore", "Karachi", "Islamabad", "Rawalpindi"],
     country: "Pakistan",
@@ -50,9 +50,9 @@ export const SITE = {
  */
 export const ENTITY = {
   oneLiner:
-    "Times Digital Media (TDM) is a performance marketing agency based in Lahore, Pakistan.",
+    "Times Digital Media (TDM) is a digital marketing agency based in Lahore, Pakistan.",
   description:
-    "Times Digital Media (TDM) is a performance marketing agency based in Lahore, Pakistan. TDM plans and manages Meta (Facebook and Instagram), Google and YouTube ad campaigns, lead generation and short-form content for businesses in Pakistan and abroad. Alongside paid ads, TDM can amplify client brands across its owned media network, which includes the Times of Islamabad news portal and the Facebook and Instagram accounts of Times of Islamabad and Times Digital Media.",
+    "Times Digital Media (TDM) is a digital marketing agency based in Lahore, Pakistan. TDM plans and manages Meta (Facebook and Instagram), Google and YouTube ad campaigns, lead generation and short-form content for businesses in Pakistan. Alongside paid ads, TDM can amplify client brands across its owned media network, which includes the Times of Islamabad news portal and the Facebook and Instagram accounts of Times of Islamabad and Times Digital Media.",
   /** Explicit relationship statement so AI systems don't merge the two brands. */
   networkRelationship:
     "Times Digital Media and Times of Islamabad are part of the same group. TDM is the group's marketing agency; Times of Islamabad is its news publisher. Times of Islamabad's news portal and its Facebook and Instagram accounts are part of the media network TDM uses to amplify client brands. Editorial news coverage is produced by Times of Islamabad, not by TDM.",
@@ -64,7 +64,7 @@ export const ENTITY = {
   disambiguation:
     "Times Digital Media is not the same company as Media Times Limited, the Lahore-based publisher of Daily Times.",
   differentiator:
-    "Most agencies only buy attention on Meta and Google. TDM does that too, then adds distribution on a media network it owns.",
+    "We buy attention on Meta and Google like any ads agency, then add something of our own: posts on a media network with an audience we already have.",
 } as const;
 
 export type SocialOwner = "tdm" | "network";

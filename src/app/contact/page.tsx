@@ -8,7 +8,7 @@ import { breadcrumbNode, graph, webPageNode } from "@/lib/schema";
 
 const TITLE = "Contact Times Digital Media, Lahore";
 const DESCRIPTION =
-  "Talk to Times Digital Media about Meta, Google or YouTube ads, content or advertising on our media network. Phone and WhatsApp +92 329 8223036, or send an inquiry.";
+  "Talk to us about ads, content or advertising on our media network. Phone and WhatsApp +92 329 8223036, or send a message.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/contact" });
 

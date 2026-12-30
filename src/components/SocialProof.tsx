@@ -317,7 +317,7 @@ export default function SocialProof({ variant = "ads" }: { variant?: "ads" | "in
   };
 
   const header = (eyebrow: string, title: React.ReactNode, lead: string) => (
-    <div className="mb-12 flex flex-col items-start">
+    <div className="mb-10 md:mb-12 flex flex-col items-start">
       <span className="text-[9px] font-mono tracking-widest uppercase text-stone-500">{eyebrow}</span>
       <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-[#09090b] leading-[1.05] mt-4">
         {title}
@@ -328,7 +328,7 @@ export default function SocialProof({ variant = "ads" }: { variant?: "ads" | "in
 
   if (variant === "insights") {
     return (
-      <section id="insights" className="relative py-10 md:py-14 bg-transparent border-t border-stone-100 scroll-mt-24">
+      <section id="insights" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
           {header(
             STATS_SOURCE.label,
@@ -378,7 +378,7 @@ export default function SocialProof({ variant = "ads" }: { variant?: "ads" | "in
   }
 
   return (
-    <section id="proof" className="relative py-10 md:py-16 bg-transparent border-t border-stone-100 scroll-mt-24">
+    <section id="proof" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100 scroll-mt-24">
       <div className="absolute right-[-10%] bottom-[-10%] w-[350px] h-[350px] pointer-events-none z-0">
         <svg className="w-full h-full text-zinc-900/[0.02] stroke-[1] stroke-current" viewBox="0 0 100 100" fill="none">
           <circle cx="50" cy="50" r="45" />

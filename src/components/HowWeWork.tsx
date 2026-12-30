@@ -1,17 +1,16 @@
 /**
- * Homepage "how we work": the first 30 days (matching the 30-day leads
- * commitment) and the numbers we report.
- * [[REVIEW]] Owner to confirm the timeline matches day-to-day practice.
+ * Homepage "how we work": the first 30 days (see src/data/commitment.ts)
+ * and the numbers we report. Timeline owner-confirmed, Dec 2026.
  */
 const PHASES = [
   {
     when: "Day 1–3",
-    title: "Audit and tracking",
+    title: "Set up",
     desc: "Review your account, offer and landing pages. Set up Pixel, Conversions API and conversion goals, and agree the target cost per lead or ROAS we'll be judged on.",
   },
   {
     when: "Day 4–14",
-    title: "Launch and test",
+    title: "Learn and analyse",
     desc: "Launch campaigns with one clear objective each. Test audiences, creative and offers side by side while Meta and Google gather data.",
   },
   {
@@ -35,7 +34,7 @@ const METRICS = [
 
 export default function HowWeWork() {
   return (
-    <section id="how-we-work" className="relative py-10 md:py-16 bg-transparent border-t border-stone-100">
+    <section id="how-we-work" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="mb-10 md:mb-12 flex flex-col items-start max-w-3xl">
           <span className="text-[9px] font-mono tracking-widest uppercase text-stone-500">04 / How we work</span>

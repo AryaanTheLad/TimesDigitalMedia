@@ -131,7 +131,7 @@ export const INSIGHT_SCREENSHOTS: InsightScreenshot[] = [
     // Owner decision: keep the network-wide 80/20 headline stat; this
     // screenshot is one page for one month, so it is labelled as a snapshot.
     caption:
-      "A one-page, one-month snapshot (May 1–28). Within it, 25–34 is the largest age group at 52.5%, followed by 35–44 at 28.9%. Network-wide figures above combine every page and account.",
+      "One page for one month (May 1–28). On this page 95% of viewers are men, and 25–34 is the largest age group at 52.5%, followed by 35–44 at 28.9%. Network-wide figures above combine every page and account.",
     keyNumbers: ["25–34: 52.5%", "35–44: 28.9%", "45–54: 8.6%", "Other: 10.0%"],
   },
   {
@@ -140,7 +140,7 @@ export const INSIGHT_SCREENSHOTS: InsightScreenshot[] = [
     src: "/insights_views_28d.jpg",
     width: 1024,
     height: 865,
-    alt: "Meta insights panel for the last 28 days (Dec 13 to Jan 5) reading 'you had 40M views', up 87% on the previous 28 days, with a daily views line chart.",
+    alt: "Meta insights panel for the last 28 days reading 'you had 40M views', up 87% on the previous 28 days, with a daily views line chart running from 13 December into January.",
     caption: `${NETWORK_STATS.views28d.display} views in a single 28-day insights window, up 87% on the previous period.`,
     keyNumbers: ["40M views in 28 days", "+87% vs previous 28 days"],
   },
@@ -181,7 +181,7 @@ export const ADS_PROOF: AdsProof[] = [
     ],
   },
   {
-    title: "44 WhatsApp bookings at Rs 213.63 each",
+    title: "44 WhatsApp leads at Rs 213.63 each",
     badge: "Meta Ads Manager",
     src: "/proof_afsana_campaigns.jpg",
     width: 1750,
@@ -189,15 +189,15 @@ export const ADS_PROOF: AdsProof[] = [
     period: "6 Sep – 5 Oct 2026",
     alt: "Meta Ads Manager campaign table for Nail Art by Afsana: the booking campaign shows 44 messaging conversations at Rs213.63 per conversation on Rs9,399.76 spent, flagged by Meta as high performing.",
     description:
-      "A conversation campaign for Lahore nail studio Nail Art by Afsana booked 44 WhatsApp conversations in 30 days at Rs 213.63 each, on Rs 9,399.76 of spend. Meta flagged the campaign as high performing.",
+      "44 people messaged Lahore nail studio Nail Art by Afsana on WhatsApp in 30 days, at Rs 213.63 each on Rs 9,399.76 of spend. Meta marked the campaign as high performing.",
     keyNumbers: [
-      { label: "Conversations", value: "44", note: "WhatsApp" },
-      { label: "Cost per conversation", value: "Rs 213.63" },
+      { label: "WhatsApp leads", value: "44" },
+      { label: "Cost per lead", value: "Rs 213.63" },
       { label: "Amount spent", value: "Rs 9,399.76" },
     ],
   },
   {
-    title: "Advantage+ cut cost per chat to Rs 177.99",
+    title: "Advantage+ cut cost per lead to Rs 177.99",
     badge: "Meta Ads Manager",
     src: "/proof_afsana_adsets.jpg",
     width: 1700,
@@ -205,10 +205,10 @@ export const ADS_PROOF: AdsProof[] = [
     period: "6 Sep – 5 Oct 2026",
     alt: "Meta Ads Manager ad set table: Detailed Ad Set 18 conversations at Rs232.82, ADV+ Ad Set 23 conversations at Rs177.99, Broad Ad Set 3 conversations at Rs371.80.",
     description:
-      "The same creatives tested against three audiences on the same campaign. Advantage+ won at Rs 177.99 per conversation against Rs 232.82 for detailed targeting, and the broad set was switched off.",
+      "The same creatives tested against three audiences on the same campaign. Advantage+ won at Rs 177.99 per WhatsApp lead against Rs 232.82 for detailed targeting, and the broad set was switched off.",
     keyNumbers: [
-      { label: "Advantage+", value: "Rs 177.99", note: "23 chats" },
-      { label: "Detailed", value: "Rs 232.82", note: "18 chats" },
+      { label: "Advantage+", value: "Rs 177.99", note: "23 leads" },
+      { label: "Detailed", value: "Rs 232.82", note: "18 leads" },
       { label: "Broad", value: "Rs 371.80", note: "Paused" },
     ],
   },
@@ -268,9 +268,9 @@ export const HERO_PROOF = {
     revenue: { label: "Conversion value", value: "Rs 288.6K", amount: 288607.26 },
     roas: "9.39x",
   },
-  bookings: {
+  leads: {
     title: "Nail Art by Afsana · 30 days",
-    label: "WhatsApp bookings",
+    label: "WhatsApp leads",
     value: "44",
     note: "Rs 213.63 each",
   },

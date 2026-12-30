@@ -35,13 +35,13 @@ export default function About() {
   const s = NETWORK_STATS;
   const facts: { label: string; value: React.ReactNode }[] = [
     { label: "Name", value: `${SITE.name} (${SITE.shortName})` },
-    { label: "What we are", value: "Performance marketing agency" },
+    { label: "What we are", value: "Digital marketing agency" },
     { label: "Based in", value: `${SITE.location.city}, ${SITE.location.country}` },
-    { label: "Markets", value: "Clients across Pakistan (including Lahore, Karachi, Islamabad) and abroad" },
+    { label: "Markets", value: "Clients across Pakistan, including Lahore, Karachi and Islamabad" },
     { label: "Services", value: SERVICES.map((x) => x.shortName).join(", ") },
     {
       label: "Pricing",
-      value: `${PACKAGES.filter((p) => p.price).map((p) => `${p.name} from ${p.priceLabel}/month`).join("; ")}; custom packages on request. Starting prices, adjustable to requirements. Tax-inclusive, ad spend excluded.`,
+      value: `${PACKAGES.filter((p) => p.price).map((p) => `${p.name} ${p.priceLabel} a month`).join("; ")}; custom packages on request. Tax included, ad spend separate.`,
     },
     { label: "International", value: PRICING_NOTES.international },
     {
@@ -62,7 +62,7 @@ export default function About() {
   return (
     <div className="relative bg-white">
       {/* Who we are */}
-      <section className="py-10 md:py-14">
+      <section className="py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-6 flex flex-col gap-6">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 leading-tight tracking-tight">
@@ -71,7 +71,7 @@ export default function About() {
             <p className="text-sm sm:text-base text-zinc-700 leading-relaxed font-medium">{ENTITY.differentiator}</p>
             <p className="text-sm sm:text-base text-zinc-700 leading-relaxed font-medium">
               We run campaigns for brands, institutions and businesses reaching audiences across Pakistan&apos;s main commercial
-              hubs (Islamabad, Rawalpindi, Karachi, Lahore, Quetta and Peshawar) and in international markets.
+              hubs (Islamabad, Rawalpindi, Karachi, Lahore, Quetta and Peshawar).
             </p>
           </div>
 
@@ -95,7 +95,7 @@ export default function About() {
       </section>
 
       {/* Relationship with Times of Islamabad */}
-      <section className="py-10 md:py-14 border-t border-stone-100">
+      <section className="py-12 md:py-16 border-t border-stone-100">
         <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#09090b]">TDM and Times of Islamabad</h2>
@@ -116,7 +116,7 @@ export default function About() {
       </section>
 
       {/* Facts block (GEO: concise, citable facts) */}
-      <section id="facts" className="py-10 md:py-14 border-t border-stone-100 scroll-mt-24">
+      <section id="facts" className="py-12 md:py-16 border-t border-stone-100 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#09090b]">Times Digital Media at a glance</h2>
@@ -134,7 +134,7 @@ export default function About() {
       </section>
 
       {/* Location, contact, logo */}
-      <section className="py-10 md:py-14 border-t border-stone-100">
+      <section className="py-12 md:py-16 border-t border-stone-100">
         <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="relative p-6 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex items-center gap-4 overflow-hidden min-h-[130px]">
             <div className="absolute top-0 left-0 bottom-0 w-[4px] bg-[#E8000E]" />
@@ -144,7 +144,7 @@ export default function About() {
             <div>
               <span className="block text-[10px] font-black text-[#E8000E] uppercase tracking-widest mb-2">Based in</span>
               <p className="text-sm text-zinc-800 font-extrabold">Lahore, Pakistan</p>
-              <p className="text-xs text-zinc-600 font-medium">Serving clients across Pakistan and abroad</p>
+              <p className="text-xs text-zinc-600 font-medium">Serving clients across Pakistan</p>
             </div>
           </div>
 

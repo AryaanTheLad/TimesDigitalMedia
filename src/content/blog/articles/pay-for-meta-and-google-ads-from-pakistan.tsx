@@ -2,10 +2,12 @@ import Link from "next/link";
 import { Answer, Cite, Review, type Source } from "@/components/ArticleParts";
 
 export const sources: Source[] = [
-  { id: 1, title: "Accepted payment options for Meta ads", publisher: "Meta Business Help Center", url: "https://www.facebook.com/business/help/212763688755026", date: "2026-10-06" },
-  { id: 2, title: "About payment methods for Google Ads", publisher: "Google Ads Help", url: "https://support.google.com/google-ads/answer/2375433", date: "2026-10-06" },
-  { id: 3, title: "Section 236Y: advance tax on international card payments", publisher: "TaxBuddy Umair (secondary summary)", url: "https://www.taxbuddyumair.com/articles/advance-tax-on-foreign-card-payments-section-236y/", date: "2026-10-06", note: "Secondary source. Confirm current rates with your bank or a tax adviser." },
+  { id: 1, title: "Accepted payment options for Meta ads", publisher: "Meta Business Help Center", url: "https://www.facebook.com/business/help/212763688755026", date: "2026-12-30" },
+  { id: 2, title: "About payment methods for Google Ads", publisher: "Google Ads Help", url: "https://support.google.com/google-ads/answer/2375433", date: "2026-12-30" },
+  { id: 3, title: "Withholding Tax Rate Card, Tax Year 2027 (section 236Y)", publisher: "Federal Board of Revenue", url: "https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf", date: "2026-12-30" },
   { id: 4, title: "Pakistan: tax and customs measures in Finance Act 2026", publisher: "KPMG", url: "https://kpmg.com/us/en/taxnewsflash/news/2026/07/pakistan-tax-customs-measures-finance-act-2026.html", date: "2026-07-01" },
+  { id: 5, title: "Income Tax Ordinance 2001, as amended to July 2026 (sections 2, 6, 152 and 236Y)", publisher: "Federal Board of Revenue", url: "https://download1.fbr.gov.pk/Docs/2026724177725705IncomeTaxOrdinanace2001.pdf", date: "2026-12-30" },
+  { id: 6, title: "Taxes in your country: Pakistan", publisher: "Google Ads Help", url: "https://support.google.com/google-ads/answer/2375370", date: "2026-12-30" },
 ];
 
 export default function Article() {
@@ -40,7 +42,7 @@ export default function Article() {
       <p>
         Google Ads payment options depend on your billing country and currency, and sometimes on whether you use automatic, manual or
         monthly invoicing. Google points advertisers to the payment options listed in their own account for the exact choices
-        available.<Cite n={2} /> YouTube ads are paid through the same Google Ads account.
+        available. Prepaying isn&apos;t offered in Pakistan, so expect to be billed after the ads run.<Cite n={2} /> YouTube ads are paid through the same Google Ads account.
       </p>
 
       <h2 id="declined">Why Pakistani cards get declined (and what to do)</h2>
@@ -65,22 +67,29 @@ export default function Article() {
       </Review>
 
       <h2 id="taxes">Taxes that may appear on your statement</h2>
-      <Review note="Tax detail from secondary sources; verify before publishing">
-        <p>
-          When you pay a foreign platform with a Pakistani card, your bank may deduct <strong>advance income tax under section 236Y</strong>{" "}
-          of the Income Tax Ordinance. A summary of the Finance Act 2026 reports rates of 0.5% for active taxpayers (filers) and 1%
-          for non-filers, down from 5% and 10%, and notes the deduction can be adjusted against your annual tax return.<Cite n={3} />{" "}
-          Provincial sales tax on advertising services may also apply depending on your registration.
-        </p>
-        <p>
-          Don&apos;t confuse these with the 5% withholding tax introduced by the Finance Act 2026 on income that content creators earn
-          from platforms such as YouTube and Facebook. That applies to creators&apos; earnings, not to businesses buying ads.<Cite n={4} />
-        </p>
-        <p>
-          <strong>This isn&apos;t tax advice.</strong> Rates change with each budget, so confirm what applies to you with your bank or tax
-          adviser.
-        </p>
-      </Review>
+      <h3>Advance income tax on card payments</h3>
+      <p>
+        When you pay a company abroad with a Pakistani credit, debit or prepaid card, your bank collects advance income tax under
+        section 236Y. For tax year 2027 the rate is <strong>0.5%</strong> if you are on the Active Taxpayers List and{" "}
+        <strong>1%</strong> if you are not.<Cite n={3} /> It is adjustable, which means you can count it against your yearly tax
+        when you file.<Cite n={5} /> On Rs 50,000 of ads, that is Rs 250 or Rs 500.
+      </p>
+      <h3>Tax on foreign digital services</h3>
+      <p>
+        The law also sets a 15% tax on fees paid to foreign companies for online advertising, which banks are meant to deduct from
+        some payments sent abroad.<Cite n={5} /> Google&apos;s help page still mentions an older 5% rate and says Pakistani customers
+        may be responsible for it.<Cite n={6} /> Whether it applies to you depends on how you pay and who you pay, so ask your bank
+        or accountant before you plan a large budget.
+      </p>
+      <h3>Provincial sales tax</h3>
+      <p>Provinces charge their own sales tax on advertising services. Your accountant can tell you if you need to report it.</p>
+      <p>
+        None of this is the 5% tax on money that creators earn from YouTube and Facebook. That one is for creators, not for
+        businesses buying ads.<Cite n={4} />
+      </p>
+      <p>
+        <strong>This isn&apos;t tax advice.</strong> Rates change with each budget, so check yours before you rely on them.
+      </p>
 
       <h2 id="ownership">Who should pay: you or your agency?</h2>
       <p>

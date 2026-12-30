@@ -11,7 +11,7 @@ import { ARTICLES } from "@/content/blog/meta";
  * lastModified uses a fixed content date rather than new Date() so the
  * sitemap doesn't claim every page changed on every deploy.
  */
-const CONTENT_UPDATED = "2026-10-06";
+const CONTENT_UPDATED = "2026-12-30";
 
 type Entry = MetadataRoute.Sitemap[number];
 const entry = (path: string, priority: number, changeFrequency: Entry["changeFrequency"], lastModified = CONTENT_UPDATED): Entry => ({
@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/free-growth-audit", 0.8, "monthly"),
     entry("/media-network", 0.8, "monthly"),
     entry("/portfolio", 0.8, "monthly"),
-    entry(BEST_WORK_PATH, 0.7, "monthly", "2026-12-29"),
+    entry(BEST_WORK_PATH, 0.7, "monthly"),
     ...CASE_STUDIES.map((c) => entry(`/portfolio/${c.id}`, 0.7, "monthly")),
     entry("/industries", 0.7, "monthly"),
     ...INDUSTRIES.map((i) => entry(`/industries/${i.slug}`, 0.7, "monthly")),

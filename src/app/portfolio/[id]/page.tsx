@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!c) return {};
   return buildMetadata({
     title: `${c.name} Case Study`,
-    description: c.description.length > 158 ? `${c.description.slice(0, 155).trimEnd()}…` : c.description,
+    description: c.metaDescription ?? c.description,
     path: `/portfolio/${c.id}`,
   });
 }

@@ -46,7 +46,7 @@ export default function BlogPage() {
           const posts = ARTICLES.filter((a) => a.category === cat);
           if (posts.length === 0) return null;
           return (
-            <section key={cat} id={cat} className="py-10 md:py-12 border-b border-stone-100 scroll-mt-24">
+            <section key={cat} id={cat} className="py-12 md:py-16 border-b border-stone-100 scroll-mt-24">
               <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <div className="lg:col-span-4">
                   <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b]">{CATEGORIES[cat].name}</h2>

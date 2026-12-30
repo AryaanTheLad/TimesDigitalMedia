@@ -13,7 +13,7 @@ import { graph, organizationNode, websiteNode } from "@/lib/schema";
 import { SITE, SITE_URL } from "@/data/site";
 import { TRACKING } from "@/data/tracking";
 import { NETWORK_STATS } from "@/data/stats";
-import { PACKAGES } from "@/data/pricing";
+import { PRICE_SPAN } from "@/data/pricing";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,8 +25,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const HOME_TITLE = `Performance Marketing Agency in Lahore | ${SITE.name}`;
-const HOME_DESCRIPTION = `Meta, Google & YouTube ads, lead generation and reels from a Lahore agency, plus reach on our own ${NETWORK_STATS.followers.display} follower media network. From ${PACKAGES[0].priceLabel}/month.`;
+const HOME_TITLE = `Digital Marketing Agency in Lahore | ${SITE.name}`;
+const HOME_DESCRIPTION = `Meta, Google and YouTube ads, reels and websites from a Lahore agency, plus our own ${NETWORK_STATS.followers.display} follower media network. ${PRICE_SPAN} a month.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

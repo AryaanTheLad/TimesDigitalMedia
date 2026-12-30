@@ -3,7 +3,7 @@
  * Edit a price or inclusion here and it updates the homepage, /pricing,
  * FAQ answers, schema Offers and llms.txt together.
  *
- * Owner decisions (Oct 2026): PKR only, tax-inclusive, ad spend always
+ * Owner decisions (Oct 2026, ranges Dec 2026): PKR only, tax-inclusive, ad spend always
  * excluded, add-ons and network advertising priced on request, no minimum
  * term or setup fee stated, international pricing on request.
  */
@@ -13,14 +13,22 @@ import { NETWORK_STATS } from "./stats";
 export const CURRENCY = "PKR";
 
 export const formatPKR = (amount: number) => `Rs ${amount.toLocaleString("en-PK")}`;
+export const formatRange = ({ min, max }: { min: number; max: number }) => `${formatPKR(min)} to ${max.toLocaleString("en-PK")}`;
+
+/** The two published ranges (owner decision, Dec 2026). Change them here only. */
+const STARTER_PRICE = { min: 30000, max: 50000 };
+const GROWTH_PRICE = { min: 70000, max: 100000 };
 
 export interface PricingPackage {
   id: "starter" | "growth" | "custom";
   name: string;
   eyebrow: string;
-  /** Monthly management fee in PKR; null = custom terms. */
-  price: number | null;
+  /** Monthly management fee range in PKR; null = custom terms. */
+  price: { min: number; max: number } | null;
+  /** "Rs 30,000 to 50,000", or "Custom terms". */
   priceLabel: string;
+  /** One short line on what moves the price up. */
+  priceDriver?: string;
   period: string;
   summary: string;
   includesLabel: string;
@@ -32,11 +40,10 @@ export interface PricingPackage {
 }
 
 export const AD_SPEND_NOTE =
-  "Ad spend is not included. Your ad budget is billed directly to your own Meta or Google account, so you own the account and see every rupee.";
+  "Ad spend is separate: it is billed to your own Meta or Google account, so you own the account and see every rupee.";
 
-/** Owner decision (Oct 2026): published prices are starting points, not final. */
 export const FLEXIBLE_PRICING_NOTE =
-  "Prices shown are starting points, not final. Every package can be adjusted and customised to your requirements.";
+  "Where you land in the range depends on what you need. You get an exact quote before you start.";
 
 export const PRICING_NOTES = {
   flexible: FLEXIBLE_PRICING_NOTE,
@@ -54,8 +61,9 @@ export const PACKAGES: PricingPackage[] = [
     id: "starter",
     name: "Starter & Maintenance",
     eyebrow: "Foundation",
-    price: 30000,
-    priceLabel: formatPKR(30000),
+    price: STARTER_PRICE,
+    priceLabel: formatRange(STARTER_PRICE),
+    priceDriver: "Costs more when you run ads on several platforms or have more accounts to manage.",
     period: "per month",
     summary:
       "Onboarding, brand setup and ongoing management. We run your Meta, Google and YouTube Ads and lead generation, and manage your social accounts; you provide the creatives and posts.",
@@ -74,8 +82,9 @@ export const PACKAGES: PricingPackage[] = [
     id: "growth",
     name: "Growth Campaign",
     eyebrow: "Most popular",
-    price: 70000,
-    priceLabel: formatPKR(70000),
+    price: GROWTH_PRICE,
+    priceLabel: formatRange(GROWTH_PRICE),
+    priceDriver: "Costs more when you need a bigger website, more reels and posts, or more campaigns at once.",
     period: "per month · management fee",
     summary:
       "Every service under one roof: website development, SEO, content, social media, Meta, Google and YouTube Ads, and lead generation, plus distribution on our media network.",
@@ -101,13 +110,13 @@ export const PACKAGES: PricingPackage[] = [
     priceLabel: "Custom terms",
     period: "Scoped after a discovery consultation",
     summary:
-      "Built around your goals, timeline and budget. You choose the services; we build the strategy.",
+      "You choose the services and we quote for exactly that.",
     includesLabel: "Choose from",
     includes: [
       "Web development and design",
       "Paid advertising on Meta, Google and YouTube",
       "Content production and reels",
-      "SEO for national, regional or competitive keywords",
+      "SEO",
       "Full multi-channel campaign management",
       "Bespoke coverage on the TDM media network",
     ],
@@ -124,4 +133,7 @@ export const ADD_ONS = [
 ];
 
 /** Plain-language answer reused by FAQ, /pricing and llms.txt (AEO). */
-export const PRICING_ANSWER = `Times Digital Media's packages start at ${formatPKR(30000)} per month (Starter & Maintenance) and ${formatPKR(70000)} per month (Growth Campaign), with larger needs scoped as a custom package. These are starting prices, not final: every package can be adjusted to your requirements. Prices are in PKR and tax-inclusive. Ad spend is not included: your ad budget is billed directly to your own Meta or Google account.`;
+export const PRICING_ANSWER = `Times Digital Media's packages cost ${formatRange(STARTER_PRICE)} per month (Starter & Maintenance) or ${formatRange(GROWTH_PRICE)} per month (Growth Campaign). Larger needs are quoted as a custom package. Prices are in PKR and include tax. Ad spend is separate and billed to your own Meta or Google account.`;
+
+/** "Rs 30,000 to 100,000": lowest to highest published monthly fee. */
+export const PRICE_SPAN = formatRange({ min: STARTER_PRICE.min, max: GROWTH_PRICE.max });

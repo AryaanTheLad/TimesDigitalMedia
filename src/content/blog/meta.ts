@@ -30,14 +30,14 @@ export interface ArticleMeta {
 export const ARTICLES: ArticleMeta[] = [
   {
     slug: "facebook-ads-cost-pakistan",
-    title: "How much do Facebook ads cost in Pakistan? (2026)",
-    seoTitle: "Facebook Ads Cost in Pakistan (2026)",
+    title: "How much do Facebook ads cost in Pakistan?",
+    seoTitle: "Facebook Ads Cost in Pakistan: Real PKR Figures",
     description:
-      "What drives Facebook and Instagram ad costs in Pakistan, real Ads Manager numbers from our campaigns, and how to set a starting budget in PKR.",
+      "What Facebook ads cost in Pakistan, with real figures from our campaigns: Rs 213.63 per WhatsApp lead, Rs 215 to 488 per sale. Plus how to set a budget.",
     category: "meta-ads",
     primaryKeyword: "how much do facebook ads cost in pakistan",
     datePublished: "2026-10-06",
-    dateModified: "2026-10-06",
+    dateModified: "2026-12-30",
     readingMinutes: 8,
     services: ["meta-ads"],
   },
@@ -46,11 +46,11 @@ export const ARTICLES: ArticleMeta[] = [
     title: "How to pay for Meta and Google ads from Pakistan",
     seoTitle: "How to Pay for Meta & Google Ads from Pakistan",
     description:
-      "Payment options for Facebook, Instagram and Google ads from Pakistan, why local cards get declined, and the taxes that can appear on your statement.",
+      "Which cards work for Meta and Google ads in Pakistan, why payments get declined, and the tax your bank adds: 0.5% for filers, 1% for non-filers.",
     category: "meta-ads",
     primaryKeyword: "how to pay for meta ads from pakistan",
     datePublished: "2026-10-06",
-    dateModified: "2026-10-06",
+    dateModified: "2026-12-30",
     readingMinutes: 7,
     services: ["meta-ads", "google-ads"],
   },

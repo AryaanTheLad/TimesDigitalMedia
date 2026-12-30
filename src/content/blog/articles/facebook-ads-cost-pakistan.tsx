@@ -1,11 +1,14 @@
 import Link from "next/link";
+import { PRICE_SPAN } from "@/data/pricing";
 import { Answer, Cite, Review, type Source } from "@/components/ArticleParts";
 
 export const sources: Source[] = [
   { id: 1, title: "About ad auctions", publisher: "Meta Business Help Center", url: "https://www.facebook.com/business/help/430291176997542", date: "2026-10-06" },
-  { id: 2, title: "About the learning phase", publisher: "Meta Business Help Center", url: "https://www.facebook.com/business/help/112167992830700", date: "2026-10-06" },
+  { id: 2, title: "About the learning phase", publisher: "Meta Business Help Center", url: "https://www.facebook.com/business/help/112167992830700", date: "2026-12-30" },
   { id: 3, title: "Digital 2026: Pakistan", publisher: "DataReportal", url: "https://datareportal.com/reports/digital-2026-pakistan", date: "2026-10-06", note: "Figures refer to late 2025." },
   { id: 4, title: "Meta Ads Manager screenshots from TDM-managed campaigns", publisher: "Times Digital Media", url: "https://timesdigitalmedia.co/#proof", date: "2026-03-05", note: "Client names hidden. One account, specific dates; not an industry benchmark." },
+  { id: 5, title: "Nail Art by Afsana case study, with Ads Manager screenshots", publisher: "Times Digital Media", url: "https://timesdigitalmedia.co/portfolio/afsana", date: "2026-10-05", note: "One Lahore studio, 6 September to 5 October 2026." },
+  { id: 6, title: "Withholding Tax Rate Card, Tax Year 2027", publisher: "Federal Board of Revenue", url: "https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf", date: "2026-12-30" },
 ];
 
 export default function Article() {
@@ -14,8 +17,8 @@ export default function Article() {
       <Answer>
         There&apos;s no fixed price for Facebook or Instagram ads in Pakistan. Meta sells ad space in an auction, so what you pay
         depends on your audience, objective, creative and timing. You choose the budget and can start small. In campaigns we
-        manage, we&apos;ve seen a reach CPM of Rs 16.39 and purchase campaigns at Rs 215–488 per sale. Treat those as examples,
-        not benchmarks.
+        manage, a WhatsApp lead cost Rs 213.63 and a sale cost Rs 215 to 488. Those are examples from single accounts, not
+        averages.
       </Answer>
 
       <p>
@@ -77,12 +80,18 @@ export default function Article() {
             <tr><th>Campaign</th><th>Spend</th><th>Result</th><th>Cost</th></tr>
           </thead>
           <tbody>
+            <tr><td>WhatsApp leads, nail studio in Lahore, 30 days<Cite n={5} /></td><td>Rs 9,399.76</td><td>44 WhatsApp leads</td><td>Rs 213.63 per lead</td></tr>
             <tr><td>Reach (awareness)</td><td>Not shown</td><td>30,277 people reached, 34,277 impressions</td><td>Rs 16.39 CPM</td></tr>
             <tr><td>Website purchases, 2–5 March 2026</td><td>Rs 30,719.61</td><td>63 purchases, Rs 288,607 in sales (9.39x ROAS)</td><td>≈ Rs 488 per purchase</td></tr>
             <tr><td>Single ad set, purchases</td><td>Rs 17,837.22</td><td>Rs 157,650 in sales (8.84x ROAS)</td><td>Rs 214.91 per purchase</td></tr>
           </tbody>
         </table>
       </div>
+      <h3>The audience alone doubled the cost</h3>
+      <p>
+        In the nail studio campaign, the same ads ran to three audiences. The cheapest brought leads at Rs 177.99 and the dearest
+        at Rs 371.80.<Cite n={5} />
+      </p>
       <Review note="Add industry/product context for these campaigns if the client agrees">
         <p>
           These are one set of accounts over specific dates, not averages for Pakistan. A Lahore restaurant, a Karachi fashion brand
@@ -106,15 +115,27 @@ export default function Article() {
         </li>
       </ol>
 
+      <h2 id="tax">The tax your bank adds</h2>
+      <p>
+        Your bank collects advance income tax when you pay a company abroad by card: 0.5% if you are on the Active Taxpayers List,
+        1% if you are not.<Cite n={6} /> Banks may add their own currency fees. The{" "}
+        <Link href="/blog/pay-for-meta-and-google-ads-from-pakistan#taxes">payment guide</Link> explains both.
+      </p>
+
       <h2 id="budget-vs-fee">Ad budget vs agency fee</h2>
       <p>
-        Keep these separate. Your ad budget is what Meta charges. An agency&apos;s fee is what you pay for strategy, creative and
-        management. At Times Digital Media, packages start at Rs 30,000 a month and ad spend is billed directly to your own Meta
-        account. See <Link href="/pricing">our pricing</Link>, or read{" "}
+        Keep these separate. Your ad budget is what Meta charges. An agency&apos;s fee is what you pay for strategy, setup and
+        management. At Times Digital Media, packages cost {PRICE_SPAN} a month and ad spend is billed directly to your own
+        Meta account. See <Link href="/pricing">our pricing</Link>, or read{" "}
         <Link href="/blog/pay-for-meta-and-google-ads-from-pakistan">how to pay for Meta ads from Pakistan</Link>.
       </p>
 
       <h2 id="faq">Quick answers</h2>
+      <h3>How much do Facebook ads cost per 1,000 views?</h3>
+      <p>
+        One of our reach campaigns paid Rs 16.39 per 1,000 impressions.<Cite n={4} /> The nail studio&apos;s lead campaign paid
+        Rs 237.71, because Meta was looking for people likely to message, not just anyone.<Cite n={5} />
+      </p>
       <h3>Is boosting a post cheaper than Ads Manager?</h3>
       <p>
         Boosting can look cheaper because it usually optimises for engagement, but likes rarely turn into sales. For leads or
