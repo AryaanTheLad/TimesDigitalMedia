@@ -1,9 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 import Image from "next/image";
 import Link from "next/link";
+import CutStrip from "./CutStrip";
 import { BEST_WORK_PATH, bestWork, caseStudiesByEvidence, cardCreatives } from "@/data/caseStudies";
 
 export default function Portfolio() {
@@ -17,23 +14,22 @@ export default function Portfolio() {
       <div className="absolute inset-0 bg-dot-pattern opacity-50 z-0 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div className="page-in">
           {/* Header */}
-          <div className="flex flex-col items-center text-center gap-4 mb-16">
+          <div className="flex flex-col items-center text-center gap-4 mb-12">
             <div className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-red-650">
-              <span>Case Studies</span>
+              <span>Client results &amp; case studies</span>
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-zinc-900 leading-tight tracking-tight">
-              Client results &amp; case studies
+              Our portfolio
             </h1>
             <p className="text-sm sm:text-base text-zinc-700 max-w-xl leading-relaxed font-bold mt-1">
               Real campaigns for beauty, education, e-commerce, real estate, music and food brands in Pakistan: what each client needed, what we did, and the results where the client has cleared them for publishing.
             </p>
           </div>
+
+          {/* Finished ad / raw footage strip */}
+          <CutStrip className="mb-8 max-w-6xl mx-auto" />
 
           {/* Our Best Work folder */}
           <Link
@@ -88,7 +84,8 @@ export default function Portfolio() {
                       width={64}
                       height={64}
                       className={`w-full h-full ${client.logoObject || 'object-contain'}`}
-                      unoptimized
+                      quality={80}
+                      decoding="sync"
                     />
                   </div>
                   <span className={`text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg border ${client.badgeClass}`}>
@@ -124,7 +121,8 @@ export default function Portfolio() {
                         fill
                         sizes="(max-width: 768px) 30vw, 20vw"
                         className={`object-cover group-hover:scale-105 transition-transform duration-500`}
-                        unoptimized
+                        quality={80}
+                        decoding="sync"
                       />
                     </div>
                   ))}
@@ -140,7 +138,7 @@ export default function Portfolio() {
               </Link>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

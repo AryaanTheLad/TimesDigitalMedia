@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, Minus } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PackagePicker from "@/components/PackagePicker";
 import PageHeader from "@/components/PageHeader";
 import Packages from "@/components/Packages";
 import JsonLd from "@/components/JsonLd";
@@ -49,6 +50,11 @@ export default function PricingPage() {
         <PageHeader crumbs={crumbs} eyebrow="Pricing in PKR" title="Digital marketing packages and prices in Pakistan" lead={PRICING_ANSWER} />
 
         <Packages eyebrow="Monthly packages" intro="Pick a package, or take the free audit and we'll recommend one." showCompareLink={false} />
+
+        <PackagePicker
+          services={SERVICES.map((s) => ({ slug: s.slug, name: s.shortName, includedIn: s.includedIn }))}
+          packages={PACKAGES.map((p) => ({ id: p.id, name: p.name, price: p.price ? p.priceLabel : null }))}
+        />
 
         {/* Comparison: which services each package covers (from src/data/services.ts includedIn) */}
         <section className="py-12 md:py-16 border-t border-stone-100">

@@ -102,7 +102,7 @@ export default function FeaturedCaseStudy() {
                 <ul className="grid grid-cols-3 gap-3 sm:gap-4">
                   {ads.map((ad) => (
                     <li key={ad.src} className="relative aspect-[9/16] rounded-2xl overflow-hidden border border-stone-200 bg-stone-100">
-                      <Image src={ad.poster} alt={`Ad reel: ${ad.title}`} fill sizes="(max-width: 1024px) 30vw, 15vw" className="object-cover" unoptimized />
+                      <Image src={ad.poster} alt={`Ad reel: ${ad.title}`} fill sizes="(max-width: 1024px) 30vw, 15vw" className="object-cover" quality={80} decoding="sync" />
                     </li>
                   ))}
                 </ul>

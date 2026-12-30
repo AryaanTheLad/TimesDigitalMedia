@@ -38,7 +38,8 @@ export default function Clients() {
                       alt={`${logo.name} logo`}
                       width={130}
                       height={56}
-                      unoptimized
+                      quality={80}
+                      decoding="sync"
                       className={`max-w-[120px] lg:max-w-[130px] max-h-12 lg:max-h-14 object-contain grayscale opacity-80 lg:opacity-60 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100 group-focus-within:grayscale-0 group-focus-within:opacity-100 ${logo.imgClass || ""}`}
                     />
                   </div>
@@ -80,7 +81,7 @@ export default function Clients() {
               href="/portfolio"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#09090b] hover:bg-[#E8000E] transition-colors shadow-sm"
             >
-              View case studies
+              View our portfolio
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </motion.div>

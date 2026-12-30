@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Layers, Play } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import ZoomImage from "./ZoomImage";
 import { getCaseStudy } from "@/data/caseStudies";
 import { getService } from "@/data/services";
 import { trackCta } from "@/lib/analytics";
@@ -26,7 +27,9 @@ function ReelImage({ src, alt, className, fallbackSrc }: { src: string; alt: str
       onError={() => {
         setImgSrc(fallbackSrc);
       }}
-      unoptimized
+      quality={80}
+      unoptimized={imgSrc.startsWith("http")} // YouTube thumbnails load straight from YouTube
+      decoding="sync"
     />
   );
 }
@@ -48,7 +51,7 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
     return (
       <div className="py-24 text-center">
         <h2 className="text-xl font-bold text-zinc-800">Campaign Not Found</h2>
-        <Link prefetch={false} href="/portfolio" className="text-red-650 font-bold underline mt-2 block">
+        <Link href="/portfolio" className="text-red-650 font-bold underline mt-2 block">
           Back to Portfolio
         </Link>
       </div>
@@ -56,16 +59,12 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="max-w-6xl mx-auto px-6 md:px-12 py-16 bg-white"
+    <div
+      className="page-in max-w-6xl mx-auto px-6 md:px-12 py-16 bg-white"
     >
       {/* Back Navigation Bar */}
       <div className="flex items-center justify-between pb-6 mb-8 border-b border-zinc-200">
         <Link
-          prefetch={false}
           href="/portfolio"
           className="group flex items-center gap-2 text-xs font-bold text-zinc-500 hover:text-black transition-colors"
         >
@@ -89,7 +88,8 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                 height={56}
                 className={`w-full h-full ${client.logoObject || 'object-contain'}`}
                 priority
-                unoptimized
+                quality={80}
+                decoding="sync"
               />
             </div>
             <div>
@@ -371,11 +371,11 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                   </span>
                 </figcaption>
 
-                <button
-                  type="button"
-                  aria-label={`Enlarge screenshot: ${shot.title}`}
-                  onClick={() => setLightboxImage(shot.src)}
-                  className="group relative block w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 cursor-zoom-in"
+                <ZoomImage
+                  src={shot.src}
+                  alt={shot.alt}
+                  title={shot.title}
+                  className="group relative block w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50"
                 >
                   <span className="flex items-center gap-1.5 px-3 py-2 border-b border-zinc-200/70 bg-zinc-100/70">
                     <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />
@@ -390,9 +390,10 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                     sizes="(max-width: 1024px) 90vw, 45vw"
                     className="w-full h-auto"
                     quality={90}
+                    decoding="sync"
                     unoptimized
                   />
-                </button>
+                </ZoomImage>
 
                 <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed font-medium">{shot.caption}</p>
                 <ul className="flex flex-wrap gap-2">
@@ -436,7 +437,8 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                   fill
                   sizes="(max-width: 640px) 45vw, (max-width: 768px) 30vw, 22vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  unoptimized
+                  quality={80}
+                  decoding="sync"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-[#E8000E]/10 opacity-90 group-hover:opacity-100 transition-opacity" />
 
@@ -499,7 +501,7 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className={`${creative.fit === "contain" ? "object-contain p-3" : "object-cover"} transition-transform duration-700 group-hover:scale-105`}
                     quality={80}
-                    unoptimized
+                    decoding="sync"
                   />
                   {/* Dark Full overlay with campaign name centered on hover */}
                   <div className="absolute inset-0 bg-black/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 text-center">
@@ -707,6 +709,6 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }

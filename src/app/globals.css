@@ -32,7 +32,8 @@
     background-color: var(--background);
     color: var(--foreground);
     min-height: 100vh;
-    overflow-x: hidden;
+    /* clip, not hidden: hidden would turn body into a second scroll area */
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -105,8 +106,9 @@
   -webkit-transform: translate3d(0, 0, 0);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  will-change: transform;
 }
+/* The shapes hold still while the page moves, so the scroll gets the whole frame */
+html.is-scrolling .bg-glow-orb { animation-play-state: paused; }
 
 /* Glassmorphism Classes */
 .glass-panel {
@@ -239,3 +241,54 @@
 .article-prose .table-wrap { overflow-x: auto; }
 .article-prose blockquote { border-left: 4px solid #E8000E; padding-left: 1em; color: #44403c; }
 .article-prose sup a { text-decoration: none; font-size: 0.75em; color: #E8000E; }
+
+/* ─── Entrance motion ─────────────────────────────────────────────────────────
+   Runs in CSS so it starts with the first paint instead of waiting for
+   JavaScript. Same timing and easing as the framer-motion version it replaced. */
+@keyframes rise-in { from { opacity: 0.01; transform: translateY(15px); } }
+@keyframes rise-in-card { from { opacity: 0.01; transform: translateY(20px); } }
+@keyframes bar-in { from { transform: translateX(-100%); } }
+@keyframes nav-in { from { opacity: 0; transform: translateY(-100px); } }
+@keyframes scroll-cue { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.rise-in { animation: rise-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.rise-in-card { animation: rise-in-card 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+.bar-in { animation: bar-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.nav-in { animation: nav-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.page-in { animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.scroll-cue { animation: scroll-cue 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .rise-in-card, .bar-in, .nav-in, .page-in, .scroll-cue { animation: none; }
+}
+/* Going back shows the page as it was left, with nothing replaying */
+.no-entrance :is(.rise-in, .rise-in-card, .bar-in, .nav-in, .page-in, .reveal) { animation: none; }
+.no-entrance .reveal { opacity: 1; }
+
+/* Sections that fade in once, just as they enter. The class is only added, never
+   removed, so nothing that has appeared can disappear again. */
+.reveal { opacity: 0; }
+.reveal.is-in { opacity: 1; animation: rise-in-card 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@media (scripting: none) { .reveal { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } .reveal.is-in { animation: none; } }
+
+/* Edit-timeline ruler: a tick every 12px, a long tick every 120px */
+.ruler {
+  height: 18px;
+  background-image:
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 12px);
+  background-size: 100% 100%, 100% 7px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+}
+.playhead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #E8000E; pointer-events: none; }
+.playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 16px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: #E8000E;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+}

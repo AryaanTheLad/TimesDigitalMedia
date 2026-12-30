@@ -522,7 +522,7 @@ export default function AuditForm() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, margin: "0px 0px 120px 0px" }}
           className="max-w-2xl mx-auto flex flex-col items-center text-center gap-4 mb-10 md:mb-12"
         >
           <motion.span variants={itemVariants} className="text-[9px] font-mono tracking-widest uppercase text-stone-500">

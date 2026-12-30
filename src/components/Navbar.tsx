@@ -9,7 +9,7 @@ import { trackCta } from "@/lib/analytics";
 
 const NAV_LINKS = [
   { label: "Services", href: "/services" },
-  { label: "Results", href: "/portfolio" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Industries", href: "/industries" },
   { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
@@ -24,6 +24,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -40,14 +41,11 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.nav
+      <nav
         aria-label="Main"
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`nav-in fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,padding] duration-300 ${
           isScrolled
-            ? "py-4 bg-white/80 backdrop-blur-xl border-b border-zinc-200/80 shadow-sm"
+            ? "py-4 bg-[#09090b] border-b border-zinc-800"
             : "py-5 bg-white/90 backdrop-blur-xl border-b border-zinc-200"
         }`}
       >
@@ -67,7 +65,7 @@ export default function Navbar() {
             }}
             className="flex items-center gap-2 group shrink-0"
           >
-            <span className="text-3xl sm:text-4xl xl:text-3xl 2xl:text-4xl font-black whitespace-nowrap tracking-tighter text-zinc-950 flex items-center gap-1.5">
+            <span className={`text-3xl sm:text-4xl xl:text-3xl 2xl:text-4xl font-black whitespace-nowrap tracking-tighter transition-colors duration-300 ${isScrolled ? "text-white" : "text-zinc-950"} flex items-center gap-1.5`}>
               TIMES <span className="text-[#E8000E]">DIGITAL MEDIA</span>
             </span>
           </Link>
@@ -80,7 +78,7 @@ export default function Navbar() {
                 href={link.href}
                 prefetch={false}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`relative text-sm font-semibold whitespace-nowrap transition-colors duration-300 py-1 px-1 group ${isActive(link.href) ? "text-black" : "text-zinc-600 hover:text-black"}`}
+                className={`relative text-sm font-semibold whitespace-nowrap transition-colors duration-300 py-1 px-1 group ${isActive(link.href) ? (isScrolled ? "text-white" : "text-black") : isScrolled ? "text-zinc-300 hover:text-white" : "text-zinc-600 hover:text-black"}`}
               >
                 {link.label}
                 <span className={`absolute bottom-0 left-0 h-[2px] bg-red-500 transition-all duration-300 ${isActive(link.href) ? "w-full" : "w-0 group-hover:w-full"}`} />
@@ -89,7 +87,7 @@ export default function Navbar() {
             <Link
               href="/free-growth-audit"
               onClick={() => trackCta("free_growth_audit", "navbar")}
-              className="ml-1 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-[#09090b] hover:bg-[#E8000E] transition-colors whitespace-nowrap"
+              className={`ml-1 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold hover:bg-[#E8000E] hover:text-white transition-colors whitespace-nowrap ${isScrolled ? "text-[#09090b] bg-white" : "text-white bg-[#09090b]"}`}
             >
               Free Audit <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
@@ -99,7 +97,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="flex xl:hidden p-2.5 rounded-full text-zinc-600 hover:text-black hover:bg-black/5 transition-all min-w-[44px] min-h-[44px] items-center justify-center"
+            className={`flex xl:hidden p-2.5 rounded-full transition-colors min-w-[44px] min-h-[44px] items-center justify-center ${isScrolled ? "text-white hover:bg-white/10" : "text-zinc-600 hover:text-black hover:bg-black/5"}`}
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
@@ -107,7 +105,7 @@ export default function Navbar() {
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>

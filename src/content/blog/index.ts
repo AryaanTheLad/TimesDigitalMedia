@@ -4,6 +4,7 @@ import * as facebookAdsCost from "./articles/facebook-ads-cost-pakistan";
 import * as payForAds from "./articles/pay-for-meta-and-google-ads-from-pakistan";
 import * as restricted from "./articles/meta-ad-account-restricted";
 import * as metaVsGoogle from "./articles/meta-ads-vs-google-ads";
+import * as ramadanEid from "./articles/ramadan-eid-2027-marketing-pakistan";
 import * as goodRoas from "./articles/what-is-a-good-roas";
 import * as chooseAgency from "./articles/how-to-choose-a-digital-marketing-agency-pakistan";
 
@@ -14,6 +15,7 @@ export interface ArticleBody {
 
 /** Article bodies keyed by slug. Metadata lives in ./meta.ts. */
 export const ARTICLE_BODIES: Record<string, ArticleBody> = {
+  "ramadan-eid-2027-marketing-pakistan": ramadanEid,
   "facebook-ads-cost-pakistan": facebookAdsCost,
   "pay-for-meta-and-google-ads-from-pakistan": payForAds,
   "meta-ad-account-restricted": restricted,

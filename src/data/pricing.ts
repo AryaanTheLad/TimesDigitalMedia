@@ -31,6 +31,8 @@ export interface PricingPackage {
   priceDriver?: string;
   period: string;
   summary: string;
+  /** One line for the package card. */
+  cardLine: string;
   includesLabel: string;
   includes: string[];
   /** Short note on what the client provides / what's excluded. */
@@ -67,8 +69,10 @@ export const PACKAGES: PricingPackage[] = [
     period: "per month",
     summary:
       "Onboarding, brand setup and ongoing management. We run your Meta, Google and YouTube Ads and lead generation, and manage your social accounts; you provide the creatives and posts.",
-    includesLabel: "Package includes",
+    cardLine: "We run your ads and social accounts. You send the creatives and posts.",
+    includesLabel: "What's included",
     includes: [
+      "Onboarding and brand setup",
       "Meta Ads, Google Ads and YouTube Ads management",
       "Lead generation campaigns",
       "Social media account management (Facebook, Instagram, X)",
@@ -88,16 +92,15 @@ export const PACKAGES: PricingPackage[] = [
     period: "per month · management fee",
     summary:
       "Every service under one roof: website development, SEO, content, social media, Meta, Google and YouTube Ads, and lead generation, plus distribution on our media network.",
-    includesLabel: "Everything included",
+    cardLine: "Every service under one roof, plus posts on our media network.",
+    includesLabel: "What's included",
     includes: [
-      "Website development",
-      "On-page SEO",
+      "Website development and on-page SEO",
       "Designed social posts (Facebook, Instagram, X)",
       "Content creation",
       `Cross-posted on your handles and our ${NETWORK_STATS.followers.display}-follower network`,
       "Full Meta, Google and YouTube Ads management",
-      "Geographic and demographic audience targeting",
-      "Complete lead generation setup",
+      "Geographic and demographic targeting, with full lead generation setup",
     ],
     cta: { label: "Get Growth Campaign", href: "/contact?package=growth" },
     highlighted: true,
@@ -111,6 +114,7 @@ export const PACKAGES: PricingPackage[] = [
     period: "Scoped after a discovery consultation",
     summary:
       "You choose the services and we quote for exactly that.",
+    cardLine: "You choose the services and we quote for exactly that.",
     includesLabel: "Choose from",
     includes: [
       "Web development and design",
