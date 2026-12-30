@@ -32,7 +32,8 @@
     background-color: var(--background);
     color: var(--foreground);
     min-height: 100vh;
-    overflow-x: hidden;
+    /* clip, not hidden: hidden would turn body into a second scroll area */
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -105,8 +106,9 @@
   -webkit-transform: translate3d(0, 0, 0);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  will-change: transform;
 }
+/* The shapes hold still while the page moves, so the scroll gets the whole frame */
+html.is-scrolling .bg-glow-orb { animation-play-state: paused; }
 
 /* Glassmorphism Classes */
 .glass-panel {
@@ -255,4 +257,34 @@
 .scroll-cue { animation: scroll-cue 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .rise-in, .rise-in-card, .bar-in, .nav-in, .scroll-cue { animation: none; }
+}
+
+/* Sections that fade in once, just as they enter. The class is only added, never
+   removed, so nothing that has appeared can disappear again. */
+.reveal { opacity: 0; }
+.reveal.is-in { opacity: 1; animation: rise-in-card 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@media (scripting: none) { .reveal { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } .reveal.is-in { animation: none; } }
+
+/* Edit-timeline ruler: a tick every 12px, a long tick every 120px */
+.ruler {
+  height: 18px;
+  background-image:
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 12px);
+  background-size: 100% 100%, 100% 7px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+}
+.playhead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #E8000E; pointer-events: none; }
+.playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 16px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: #E8000E;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
 }

@@ -88,7 +88,8 @@ export default function Portfolio() {
                       width={64}
                       height={64}
                       className={`w-full h-full ${client.logoObject || 'object-contain'}`}
-                      unoptimized
+                      quality={80}
+                      decoding="sync"
                     />
                   </div>
                   <span className={`text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg border ${client.badgeClass}`}>
@@ -124,7 +125,8 @@ export default function Portfolio() {
                         fill
                         sizes="(max-width: 768px) 30vw, 20vw"
                         className={`object-cover group-hover:scale-105 transition-transform duration-500`}
-                        unoptimized
+                        quality={80}
+                        decoding="sync"
                       />
                     </div>
                   ))}

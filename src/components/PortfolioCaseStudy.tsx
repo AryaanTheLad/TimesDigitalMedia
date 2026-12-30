@@ -27,7 +27,9 @@ function ReelImage({ src, alt, className, fallbackSrc }: { src: string; alt: str
       onError={() => {
         setImgSrc(fallbackSrc);
       }}
-      unoptimized
+      quality={80}
+      unoptimized={imgSrc.startsWith("http")} // YouTube thumbnails load straight from YouTube
+      decoding="sync"
     />
   );
 }
@@ -90,7 +92,8 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                 height={56}
                 className={`w-full h-full ${client.logoObject || 'object-contain'}`}
                 priority
-                unoptimized
+                quality={80}
+                decoding="sync"
               />
             </div>
             <div>
@@ -391,6 +394,7 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                     sizes="(max-width: 1024px) 90vw, 45vw"
                     className="w-full h-auto"
                     quality={90}
+                    decoding="sync"
                     unoptimized
                   />
                 </ZoomImage>
@@ -437,7 +441,8 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                   fill
                   sizes="(max-width: 640px) 45vw, (max-width: 768px) 30vw, 22vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  unoptimized
+                  quality={80}
+                  decoding="sync"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-[#E8000E]/10 opacity-90 group-hover:opacity-100 transition-opacity" />
 
@@ -500,7 +505,7 @@ export default function PortfolioCaseStudy({ clientId }: PortfolioCaseStudyProps
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className={`${creative.fit === "contain" ? "object-contain p-3" : "object-cover"} transition-transform duration-700 group-hover:scale-105`}
                     quality={80}
-                    unoptimized
+                    decoding="sync"
                   />
                   {/* Dark Full overlay with campaign name centered on hover */}
                   <div className="absolute inset-0 bg-black/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 text-center">

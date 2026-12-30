@@ -37,8 +37,8 @@ function CTA({ pkg, variant }: { pkg: PricingPackage; variant: "solid" | "outlin
       onClick={() => trackPackageCta(pkg.id, "packages")}
       className={
         variant === "solid"
-          ? "mt-8 w-full py-3.5 rounded-xl text-center text-xs font-bold uppercase tracking-wider text-white bg-[#09090b] hover:bg-[#E8000E] transition-colors shadow-sm block"
-          : "mt-8 w-full py-3.5 rounded-xl text-center text-xs font-bold uppercase tracking-wider text-[#09090b] border border-stone-300 hover:bg-[#09090b] hover:text-white transition-colors block"
+          ? "row-start-5 mt-8 w-full py-3.5 rounded-xl text-center text-xs font-bold uppercase tracking-wider text-white bg-[#09090b] hover:bg-[#E8000E] transition-colors shadow-sm block"
+          : "row-start-5 mt-8 w-full py-3.5 rounded-xl text-center text-xs font-bold uppercase tracking-wider text-[#09090b] border border-stone-300 hover:bg-[#09090b] hover:text-white transition-colors block"
       }
     >
       {pkg.cta.label}
@@ -85,12 +85,13 @@ export default function Packages({
         </div>
 
         {/* Packages Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 sm:gap-x-12">
 
           {/* ────────────────── PACKAGE 1: Starter & Maintenance ────────────────── */}
-          <div id={starter.id} className="relative rounded-[32px] bg-white border border-stone-200 p-8 flex flex-col justify-between shadow-sm overflow-hidden group scroll-mt-28">
-            <div className="flex-1 flex flex-col justify-between">
-              <div>
+          <div id={starter.id} className="relative rounded-[32px] bg-white border border-stone-200 p-8 row-span-5 grid grid-rows-subgrid mb-8 sm:mb-12 lg:mb-0 shadow-sm overflow-hidden group scroll-mt-28">
+            <div className="contents">
+              <div className="contents">
+                <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-stone-500">
                     {starter.eyebrow}
@@ -103,17 +104,19 @@ export default function Packages({
                 <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed font-body font-medium mt-3">
                   {starter.summary} {PRICING_NOTES.addOns}
                 </p>
+                </div>
 
                 {/* Price block */}
                 <div className="mt-8">
                   <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-stone-500 mb-2">Starting at</span>
                   <div className="flex items-baseline gap-1 flex-wrap">
-                    <span className="text-4xl sm:text-5xl font-black font-body text-[#E8000E] leading-none">{formatPKR(starter.price!.min)}</span>
+                    <span className="text-4xl sm:text-5xl md:text-4xl xl:text-5xl whitespace-nowrap font-black font-body text-[#E8000E] leading-none">{formatPKR(starter.price!.min)}</span>
                     <span className="text-[#57534E] text-[10px] font-mono font-bold uppercase tracking-wider">to {formatPKR(starter.price!.max)} / month</span>
                   </div>
                   <AdSpendNote />
                 </div>
 
+                <div>
                 <div className="w-full border-t border-stone-200/80 my-8" />
 
                 <div className="flex flex-col gap-4">
@@ -129,10 +132,11 @@ export default function Packages({
                     ))}
                   </ul>
                 </div>
+                </div>
               </div>
 
               {/* Add-ons (price on request) */}
-              <div className="mt-10 p-5 rounded-2xl bg-[#09090b] text-white border border-zinc-800 flex flex-col gap-4">
+              <div className="mt-10 self-end p-5 rounded-2xl bg-[#09090b] text-white border border-zinc-800 flex flex-col gap-4">
                 <span className="text-[9px] font-mono font-bold text-white uppercase tracking-wider">
                   + Add-ons · price on request
                 </span>
@@ -152,9 +156,10 @@ export default function Packages({
 
 
           {/* ────────────────── PACKAGE 2: Growth Campaign (Highlighted) ────────────────── */}
-          <div id={growth.id} className="relative rounded-[32px] bg-white border-2 border-[#E8000E] p-8 flex flex-col justify-between shadow-md overflow-hidden group scroll-mt-28">
-            <div className="flex-1 flex flex-col justify-between">
-              <div>
+          <div id={growth.id} className="relative rounded-[32px] bg-white border-2 border-[#E8000E] p-[31px] row-span-5 grid grid-rows-subgrid mb-8 sm:mb-12 lg:mb-0 shadow-md overflow-hidden group scroll-mt-28">
+            <div className="contents">
+              <div className="contents">
+                <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#E8000E]">
                     {growth.eyebrow}
@@ -167,16 +172,18 @@ export default function Packages({
                 <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed font-body font-medium mt-3">
                   {growth.summary}
                 </p>
+                </div>
 
                 <div className="mt-8">
                   <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-stone-500 mb-2">Starting at</span>
                   <div className="flex items-baseline gap-1 flex-wrap">
-                    <span className="text-4xl sm:text-5xl font-black font-body text-[#E8000E] leading-none">{formatPKR(growth.price!.min)}</span>
+                    <span className="text-4xl sm:text-5xl md:text-4xl xl:text-5xl whitespace-nowrap font-black font-body text-[#E8000E] leading-none">{formatPKR(growth.price!.min)}</span>
                     <span className="text-[#57534E] text-[10px] font-mono font-bold uppercase tracking-wider">to {formatPKR(growth.price!.max)} / month</span>
                   </div>
                   <AdSpendNote tone="highlight" />
                 </div>
 
+                <div>
                 <div className="w-full border-t border-stone-200/80 my-8" />
 
                 <div className="flex flex-col gap-4">
@@ -192,10 +199,11 @@ export default function Packages({
                     ))}
                   </ul>
                 </div>
+                </div>
               </div>
 
               {/* Network Leverage Banner */}
-              <div className="mt-10 p-5 rounded-2xl bg-emerald-50 border border-emerald-100/60 flex items-start gap-3">
+              <div className="mt-10 self-end p-5 rounded-2xl bg-emerald-50 border border-emerald-100/60 flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <span className="block text-[10px] font-black text-emerald-800 uppercase tracking-wide">Network leverage included:</span>
@@ -211,9 +219,10 @@ export default function Packages({
 
 
           {/* ────────────────── PACKAGE 3: Custom Package ────────────────── */}
-          <div id={custom.id} className="relative rounded-[32px] bg-white border border-stone-200 p-8 flex flex-col justify-between shadow-sm overflow-hidden group scroll-mt-28">
-            <div className="flex-1 flex flex-col justify-between">
-              <div>
+          <div id={custom.id} className="relative rounded-[32px] bg-white border border-stone-200 p-8 row-span-5 grid grid-rows-subgrid mb-8 sm:mb-12 lg:mb-0 shadow-sm overflow-hidden group scroll-mt-28">
+            <div className="contents">
+              <div className="contents">
+                <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-stone-500">
                     {custom.eyebrow}
@@ -226,17 +235,21 @@ export default function Packages({
                 <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed font-body font-medium mt-3">
                   {custom.summary}
                 </p>
+                </div>
 
                 <div className="mt-8">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-3xl sm:text-4xl font-black font-body text-[#E8000E] leading-none">{custom.priceLabel}</span>
+                  {/* Same height as "Starting at" on the other two, so the prices line up */}
+                  <span aria-hidden="true" className="hidden md:block text-[10px] mb-2">&nbsp;</span>
+                  <div className="flex items-end md:min-h-9 xl:min-h-12">
+                    <span className="text-3xl sm:text-4xl md:text-3xl xl:text-4xl whitespace-nowrap font-black font-body text-[#E8000E] leading-none">{custom.priceLabel}</span>
                   </div>
-                  <span className="block text-[10px] text-stone-500 font-semibold uppercase tracking-wider mt-2">
+                  <span className="block text-[10px] text-stone-500 font-semibold uppercase tracking-wider md:tracking-normal xl:tracking-wider mt-1">
                     {custom.period}
                   </span>
                   <AdSpendNote />
                 </div>
 
+                <div>
                 <div className="w-full border-t border-stone-200/80 my-8" />
 
                 <div className="p-5 rounded-2xl bg-[#09090b] text-white text-[11px] leading-relaxed font-medium font-body border border-stone-900 mb-8">
@@ -263,6 +276,7 @@ export default function Packages({
                       );
                     })}
                   </ul>
+                </div>
                 </div>
               </div>
             </div>

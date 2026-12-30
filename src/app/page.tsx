@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import CutStrip from "@/components/CutStrip";
 import SocialProof from "@/components/SocialProof";
 import FeaturedCaseStudy from "@/components/FeaturedCaseStudy";
 import ServicePillars from "@/components/ServicePillars";
@@ -35,6 +36,7 @@ export default function Home() {
       <main className="flex-1 w-full flex flex-col relative z-10">
         {/* Results first: the order follows what a performance buyer needs to see */}
         <Hero />
+        <CutStrip />
         <div className="w-full border-t border-zinc-200" />
 
         {/* 01: Ads Manager proof (id="proof", cited by blog articles) */}

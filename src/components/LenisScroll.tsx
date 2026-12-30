@@ -30,6 +30,10 @@ export default function LenisScroll() {
       (window as any).lenis = lenis;
     }
 
+    lenis.on("scroll", () => {
+      document.documentElement.classList.toggle("is-scrolling", lenis.isScrolling !== false);
+    });
+
     let rafId: number;
     function raf(time: number) {
       lenis.raf(time);
@@ -41,6 +45,7 @@ export default function LenisScroll() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      document.documentElement.classList.remove("is-scrolling");
       lenisRef.current = null;
       if (typeof window !== "undefined") {
         delete (window as any).lenis;

@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, type Variants } from "framer-motion";
+import React from "react";
 import Image from "next/image";
+import Reveal from "./Reveal";
 import ZoomImage from "./ZoomImage";
 import { ADS_PROOF, INSIGHT_SCREENSHOTS, STATS_SOURCE } from "@/data/stats";
 
@@ -34,40 +34,29 @@ interface MetricCardItem {
   }[];
 }
 
-function MetricCard({ item, index, itemVariants }: { item: MetricCardItem; index: number; itemVariants: Variants }) {
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
+/** The glow follows the mouse through CSS variables, so the card never re-renders. */
+function trackGlow(e: React.MouseEvent<HTMLDivElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+}
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setCoords({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
+function MetricCard({ item }: { item: MetricCardItem }) {
 
   const glowColor = item.themeColor?.glow || "rgba(232,0,14,0.03)";
   const borderHoverClass = item.themeColor?.border || "hover:border-[#E8000E]/20";
   const bgHoverClass = item.themeColor?.bg || "hover:bg-red-50/10";
 
   return (
-    <motion.div
-      variants={itemVariants}
-      className={`group relative h-full rounded-[32px] border border-stone-200 p-8 flex flex-col overflow-hidden bg-white shadow-sm hover:shadow-[0_20px_40px_rgba(0,0,0,0.03)] transition-all duration-500 ease-out ${borderHoverClass} ${bgHoverClass}`}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      whileHover={{ y: -4, transition: { duration: 0.3 } }}
+    <div
+      className={`group relative h-full rounded-[32px] border border-stone-200 p-8 flex flex-col overflow-hidden bg-white shadow-sm hover:shadow-[0_20px_40px_rgba(0,0,0,0.03)] hover:-translate-y-1 transition-[translate,box-shadow,border-color,background-color] duration-300 ease-out ${borderHoverClass} ${bgHoverClass}`}
+      onMouseMove={trackGlow}
     >
       {/* Glow Effect */}
-      {isHovered && (
-        <div
-          className="pointer-events-none absolute -inset-px rounded-[32px] opacity-100 transition-opacity duration-300"
-          style={{
-            background: `radial-gradient(350px circle at ${coords.x}px ${coords.y}px, ${glowColor}, transparent 80%)`,
-          }}
-        />
-      )}
+      <div
+        className="pointer-events-none absolute -inset-px rounded-[32px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: `radial-gradient(350px circle at var(--mx, 50%) var(--my, 50%), ${glowColor}, transparent 80%)` }}
+      />
 
       <div className="relative z-10 flex flex-col h-full gap-6 w-full">
         {/* Header */}
@@ -107,6 +96,7 @@ function MetricCard({ item, index, itemVariants }: { item: MetricCardItem; index
                   sizes="(max-width: 768px) 95vw, 30vw"
                   className="object-contain p-1"
                   quality={95}
+                  decoding="sync"
                   unoptimized
                 />
               </ZoomImage>
@@ -120,7 +110,7 @@ function MetricCard({ item, index, itemVariants }: { item: MetricCardItem; index
         </p>
         <KeyNumbers items={item.keyNumbers} />
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -136,40 +126,22 @@ function KeyNumbers({ items }: { items?: string[] }) {
   );
 }
 
-function HeroMetricCard({ item, itemVariants }: { item: MetricCardItem; itemVariants: Variants }) {
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setCoords({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
+function HeroMetricCard({ item }: { item: MetricCardItem }) {
 
   const glowColor = item.themeColor?.glow || "rgba(232,0,14,0.03)";
   const borderHoverClass = item.themeColor?.border || "hover:border-red-500/20";
   const bgHoverClass = item.themeColor?.bg || "hover:bg-red-50/10";
 
   return (
-    <motion.div
-      variants={itemVariants}
-      className={`group relative rounded-[32px] border border-stone-200 p-8 lg:p-10 flex flex-col justify-between overflow-hidden bg-white shadow-sm hover:shadow-[0_20px_40px_rgba(0,0,0,0.03)] transition-all duration-500 ease-out ${borderHoverClass} ${bgHoverClass}`}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      whileHover={{ y: -4, transition: { duration: 0.3 } }}
+    <div
+      className={`group relative rounded-[32px] border border-stone-200 p-8 lg:p-10 flex flex-col justify-between overflow-hidden bg-white shadow-sm hover:shadow-[0_20px_40px_rgba(0,0,0,0.03)] hover:-translate-y-1 transition-[translate,box-shadow,border-color,background-color] duration-300 ease-out ${borderHoverClass} ${bgHoverClass}`}
+      onMouseMove={trackGlow}
     >
       {/* Glow Effect */}
-      {isHovered && (
-        <div
-          className="pointer-events-none absolute -inset-px rounded-[32px] opacity-100 transition-opacity duration-300"
-          style={{
-            background: `radial-gradient(500px circle at ${coords.x}px ${coords.y}px, ${glowColor}, transparent 80%)`,
-          }}
-        />
-      )}
+      <div
+        className="pointer-events-none absolute -inset-px rounded-[32px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: `radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), ${glowColor}, transparent 80%)` }}
+      />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
         {/* Left Side: Text and Statistics */}
@@ -240,6 +212,7 @@ function HeroMetricCard({ item, itemVariants }: { item: MetricCardItem; itemVari
                     sizes="(max-width: 768px) 95vw, 45vw"
                     className="object-contain p-1"
                     quality={95}
+                    decoding="sync"
                     unoptimized
                   />
                 </ZoomImage>
@@ -248,7 +221,7 @@ function HeroMetricCard({ item, itemVariants }: { item: MetricCardItem; itemVari
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -303,24 +276,6 @@ export default function SocialProof({ variant = "ads" }: { variant?: "ads" | "in
     };
   });
 
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
-    },
-  };
-
   const header = (eyebrow: string, title: React.ReactNode, lead: string) => (
     <div className="mb-10 md:mb-12 flex flex-col items-start">
       <span className="text-[9px] font-mono tracking-widest uppercase text-stone-500">{eyebrow}</span>
@@ -367,6 +322,7 @@ export default function SocialProof({ variant = "ads" }: { variant?: "ads" | "in
                         sizes="(max-width: 768px) 90vw, 45vw"
                         className="object-contain rounded-lg p-2"
                         quality={85}
+                        decoding="sync"
                         unoptimized
                       />
                     </div>
@@ -399,23 +355,19 @@ export default function SocialProof({ variant = "ads" }: { variant?: "ads" | "in
           "Screenshots from client campaigns we manage, not mockups. Client names are hidden unless the client agreed to be named; each card lists the key numbers shown in the screenshot.",
         )}
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "0px 0px -80px 0px" }}
+        <div
           className="grid grid-cols-1 md:grid-cols-6 gap-8 lg:gap-10"
         >
-          <div className="md:col-span-6">
-            <HeroMetricCard item={adsMetrics[0]} itemVariants={itemVariants} />
-          </div>
+          <Reveal className="md:col-span-6">
+            <HeroMetricCard item={adsMetrics[0]} />
+          </Reveal>
           {adsMetrics.slice(1).map((item, index, rest) => (
             // Rows of three; a final row of two splits the width in half.
-            <div key={index} className={index >= 3 && rest.length - 3 === 2 ? "md:col-span-3" : "md:col-span-2"}>
-              <MetricCard item={item} index={index + 1} itemVariants={itemVariants} />
-            </div>
+            <Reveal key={index} delay={(index % 3) * 0.06} className={index >= 3 && rest.length - 3 === 2 ? "md:col-span-3" : "md:col-span-2"}>
+              <MetricCard item={item} />
+            </Reveal>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
