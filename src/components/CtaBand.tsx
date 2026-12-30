@@ -13,7 +13,7 @@ export default function CtaBand({
   location: string;
 }) {
   return (
-    <section className="py-10 md:py-14">
+    <section className="py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="rounded-[32px] bg-[#09090b] text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-2xl">

@@ -80,7 +80,7 @@ export default function Hero() {
             className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#E8000E]"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#E8000E] animate-pulse" />
-            <span>Performance Marketing Agency · Lahore, Pakistan</span>
+            <span>Digital Marketing Agency · Lahore, Pakistan</span>
           </motion.div>
 
           {/* Heading */}
@@ -88,7 +88,7 @@ export default function Hero() {
             variants={itemVariants}
             className="text-4xl sm:text-5xl lg:text-[56px] font-black font-body tracking-tight text-[#09090b] leading-[1.08]"
           >
-            Marketing you can measure. <span className="block text-[#E8000E] text-balance">Growth you can see in 30 days.</span>
+            Marketing you can measure. <span className="block text-[#E8000E] text-balance">Results you can see in 30 days.</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -96,7 +96,7 @@ export default function Hero() {
             variants={itemVariants}
             className="text-sm sm:text-base text-[#57534E] max-w-lg leading-relaxed font-body font-medium"
           >
-            We run your Meta, Google and YouTube ads and report what every lead, booking and sale costs. You keep your ad account and see every rupee.
+            We run your Meta, Google and YouTube ads and report what every lead and sale costs. You keep your ad account and see every rupee.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -169,12 +169,12 @@ export default function Hero() {
 
             <div className="pt-6 border-t border-zinc-800 flex items-end justify-between gap-4">
               <div>
-                <span className="block text-[10px] text-zinc-500 font-mono font-bold tracking-widest uppercase">{HERO_PROOF.bookings.title}</span>
-                <span className="mt-2 block text-sm text-zinc-400 font-medium">{HERO_PROOF.bookings.label}</span>
+                <span className="block text-[10px] text-zinc-500 font-mono font-bold tracking-widest uppercase">{HERO_PROOF.leads.title}</span>
+                <span className="mt-2 block text-sm text-zinc-400 font-medium">{HERO_PROOF.leads.label}</span>
               </div>
               <div className="text-right shrink-0">
-                <span className="block text-4xl font-serif lining-nums font-bold text-white leading-none">{HERO_PROOF.bookings.value}</span>
-                <span className="mt-2 block text-xs text-zinc-400 font-bold">{HERO_PROOF.bookings.note}</span>
+                <span className="block text-4xl font-serif lining-nums font-bold text-white leading-none">{HERO_PROOF.leads.value}</span>
+                <span className="mt-2 block text-xs text-zinc-400 font-bold">{HERO_PROOF.leads.note}</span>
               </div>
             </div>
 

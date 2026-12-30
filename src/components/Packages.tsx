@@ -7,6 +7,7 @@ import {
   PRICING_NOTES,
   ADD_ONS,
   GROWTH_NETWORK_NOTE,
+  formatPKR,
   type PricingPackage,
 } from "@/data/pricing";
 import { trackPackageCta } from "@/lib/analytics";
@@ -14,10 +15,10 @@ import { trackPackageCta } from "@/lib/analytics";
 const CUSTOM_ICONS = [Globe, TrendingUp, Video, Search, ShieldCheck, Mail];
 const CUSTOM_DESCS = [
   "Custom web applications, portals and landing pages",
-  "Performance marketing for any budget or goal",
-  "High-volume content and professional editing",
-  "National, regional or competitive keyword positioning",
-  "End-to-end concepting, execution and analytics",
+  "Campaigns for any budget or goal",
+  "Shoots, editing and high-volume reels",
+  "National, regional or competitive keywords",
+  "Planning, running and reporting across every channel",
   "Negotiable frequency and format on our network",
 ];
 
@@ -61,7 +62,7 @@ export default function Packages({
   const [starter, growth, custom] = PACKAGES;
 
   return (
-    <section id="packages" className="relative py-8 md:py-12 bg-transparent border-t border-stone-100">
+    <section id="packages" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
 
         {/* Section Header */}
@@ -107,8 +108,8 @@ export default function Packages({
                 <div className="mt-8">
                   <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-stone-500 mb-2">Starting at</span>
                   <div className="flex items-baseline gap-1 flex-wrap">
-                    <span className="text-4xl sm:text-5xl font-black font-body text-[#E8000E] leading-none">{starter.priceLabel}</span>
-                    <span className="text-[#57534E] text-[10px] font-mono font-bold uppercase tracking-wider">/ month</span>
+                    <span className="text-4xl sm:text-5xl font-black font-body text-[#E8000E] leading-none">{formatPKR(starter.price!.min)}</span>
+                    <span className="text-[#57534E] text-[10px] font-mono font-bold uppercase tracking-wider">to {formatPKR(starter.price!.max)} / month</span>
                   </div>
                   <AdSpendNote />
                 </div>
@@ -170,8 +171,8 @@ export default function Packages({
                 <div className="mt-8">
                   <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-stone-500 mb-2">Starting at</span>
                   <div className="flex items-baseline gap-1 flex-wrap">
-                    <span className="text-4xl sm:text-5xl font-black font-body text-[#E8000E] leading-none">{growth.priceLabel}</span>
-                    <span className="text-[#57534E] text-[10px] font-mono font-bold uppercase tracking-wider">/mo management</span>
+                    <span className="text-4xl sm:text-5xl font-black font-body text-[#E8000E] leading-none">{formatPKR(growth.price!.min)}</span>
+                    <span className="text-[#57534E] text-[10px] font-mono font-bold uppercase tracking-wider">to {formatPKR(growth.price!.max)} / month</span>
                   </div>
                   <AdSpendNote tone="highlight" />
                 </div>
@@ -239,7 +240,7 @@ export default function Packages({
                 <div className="w-full border-t border-stone-200/80 my-8" />
 
                 <div className="p-5 rounded-2xl bg-[#09090b] text-white text-[11px] leading-relaxed font-medium font-body border border-stone-900 mb-8">
-                  For organisations with specific requirements, aggressive growth goals or bespoke visibility needs.
+                  For larger organisations, several brands, or work the other two packages don&apos;t cover.
                 </div>
 
                 <div className="flex flex-col gap-4">

@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
         <>
           <p>
             This policy explains what information Times Digital Media (&quot;TDM&quot;, &quot;we&quot;) collects when you use{" "}
-            {SITE.url.replace("https://", "")}, why we collect it, and the choices you have. TDM is a performance marketing agency based in
+            {SITE.url.replace("https://", "")}, why we collect it, and the choices you have. TDM is a digital marketing agency based in
             Lahore, Pakistan. Questions: <a href={`mailto:${SITE.email}`} className="font-bold underline">{SITE.email}</a>.
           </p>
         </>

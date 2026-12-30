@@ -10,6 +10,9 @@
  * confirm they match day-to-day practice before launch.
  */
 
+import { COMMITMENT } from "./commitment";
+import { PACKAGES, PRICING_ANSWER, formatRange } from "./pricing";
+
 export type IllustrationKey = "meta" | "search" | "campaign" | "bars" | "code" | "video" | "social" | "seo";
 
 export interface ServiceFAQ {
@@ -50,14 +53,14 @@ export const SERVICES: Service[] = [
     name: "Meta Ads Management (Facebook & Instagram)",
     shortName: "Meta Ads",
     h1: "Meta Ads management for Facebook and Instagram",
-    metaTitle: "Meta Ads Agency in Pakistan | Facebook & Instagram Ads",
+    metaTitle: "Meta Ads Agency in Pakistan | Facebook Ads Management",
     metaDescription:
-      "Facebook and Instagram ad campaigns built for leads and sales. Lahore-based Meta Ads management from Rs 30,000/month, with ad spend billed to your own account.",
+      `Facebook and Instagram ads managed from Lahore. See a real result: 44 WhatsApp leads at Rs 213.63 each. ${formatRange(PACKAGES[0].price!)} a month, ad spend separate.`,
     primaryKeyword: "meta ads agency pakistan",
     summary:
       "Facebook and Instagram campaigns built to generate qualified leads and sales, optimised against real conversion data.",
     answer:
-      "Meta Ads management means planning, launching and optimising your Facebook and Instagram ad campaigns. TDM sets up tracking, builds audiences, writes and tests creative, and adjusts budgets toward the ads that produce leads or sales. You keep ownership of your ad account and pay Meta directly for ad spend.",
+      "Meta Ads management means planning, launching and optimising your Facebook and Instagram ad campaigns. TDM sets up tracking, builds audiences, tests your ads against each other, and moves budget toward the ads that produce leads or sales. You keep ownership of your ad account and pay Meta directly for ad spend.",
     whoFor: [
       "Businesses that sell to consumers in Pakistan and want leads or online sales from Facebook and Instagram",
       "E-commerce brands that need purchase tracking and ROAS reporting they can trust",
@@ -67,7 +70,7 @@ export const SERVICES: Service[] = [
     deliverables: [
       { title: "Account and tracking setup", desc: "Business Manager access, Meta Pixel and Conversions API events, and conversion goals that match what you actually sell." },
       { title: "Audience strategy", desc: "Geographic, demographic and interest targeting, retargeting of site visitors and engagers, and lookalikes once there's data to build them from." },
-      { title: "Creative testing", desc: "Ad copy and formats tested side by side so budget moves to the versions that convert." },
+      { title: "Creative testing", desc: "Ads tested side by side so budget moves to the ones that convert. On Growth we make the ads; on Starter you send us the images and videos." },
       { title: "Lead capture", desc: "Instant forms, WhatsApp click-to-chat or landing pages, depending on how your sales team follows up." },
       { title: "Monthly reporting", desc: "Spend, results, cost per result and what we're changing next, in plain language." },
     ],
@@ -79,6 +82,8 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       { q: "How much should I spend on Meta ads in Pakistan?", a: "It depends on your goal and margins. Small tests can start at a few thousand rupees a day, but a campaign needs enough budget to produce regular results so Meta's system can learn. We'll recommend a starting budget after the free audit. Ad spend is paid directly to Meta and is separate from our fee." },
+      { q: "How much does Meta ads management cost?", a: `${PRICING_ANSWER} Both packages include Meta Ads.` },
+      { q: "How soon will I see results from Meta ads?", a: `${COMMITMENT.timeline} ${COMMITMENT.promise} ${COMMITMENT.limit}` },
       { q: "Do I keep my ad account?", a: "Yes. Campaigns run in your own Meta ad account and your budget is billed to your own payment method. We work through partner access, so you can remove it at any time." },
       { q: "Is boosting a post the same as running Meta ads?", a: "No. Boosting is a simplified option with limited objectives and targeting. Ads Manager gives full control over objectives, placements, audiences, tracking and testing, which is what we use." },
     ],
@@ -151,7 +156,7 @@ export const SERVICES: Service[] = [
     ],
     deliverables: [
       { title: "Format and audience plan", desc: "Which YouTube formats to use for your goal and who should see them." },
-      { title: "Video edits", desc: "Cut-downs of your footage into 6-second bumpers and 15–30 second ads, via our content team." },
+      { title: "Video edits", desc: "Your footage cut into 6-second bumpers and 15–30 second ads. Part of Growth; on Starter you send finished videos." },
       { title: "Campaign management", desc: "Video reach, views or action campaigns in Google Ads, with frequency and placement controls." },
       { title: "Viewer retargeting", desc: "Audiences of people who watched, used for follow-up ads on Search and Meta." },
     ],
@@ -163,7 +168,7 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       { q: "What YouTube ad formats are there?", a: "The main ones are skippable in-stream ads (viewers can skip after 5 seconds), non-skippable in-stream ads, 6-second bumper ads, in-feed video ads and Shorts ads. The right mix depends on whether you want reach, views or actions." },
-      { q: "Can you make the video for us?", a: "Yes. Our content team can edit existing footage or produce short videos and reels." },
+      { q: "Can you make the video for us?", a: "Yes, on the Growth Campaign or a custom package. We can edit footage you already have or shoot short videos and reels." },
     ],
     caseStudies: ["ibadat"],
     articles: ["meta-ads-vs-google-ads"],
@@ -178,10 +183,10 @@ export const SERVICES: Service[] = [
     h1: "Performance marketing and lead generation, measured to the lead",
     metaTitle: "Lead Generation & Performance Marketing Agency Pakistan",
     metaDescription:
-      "Full-funnel paid campaigns across Meta, Google and YouTube, built around one number: qualified leads. Tracking, landing pages and follow-up included.",
+      "Full-funnel paid campaigns across Meta, Google and YouTube, built around one number: qualified leads. Tracking included, plus landing pages on Growth.",
     primaryKeyword: "performance marketing agency pakistan",
     summary:
-      "Full-funnel campaigns across Meta, Google and YouTube, combined with landing pages and tracking, and judged on qualified leads.",
+      "Full-funnel campaigns across Meta, Google and YouTube, with tracking and landing pages behind them, judged on qualified leads.",
     answer:
       "Performance marketing is advertising you judge by measurable results such as leads, sales or cost per acquisition rather than impressions. TDM combines Meta, Google and YouTube campaigns with landing pages, lead forms and conversion tracking, then shifts budget toward the channels producing the most qualified leads for the money.",
     whoFor: [
@@ -191,7 +196,7 @@ export const SERVICES: Service[] = [
     ],
     deliverables: [
       { title: "Funnel plan", desc: "How people will find you, what they'll see next and where they convert." },
-      { title: "Landing pages and forms", desc: "Fast pages with one clear action, or native lead forms where they work better." },
+      { title: "Landing pages and forms", desc: "Native lead forms on every package. Landing pages with one clear action are part of Growth." },
       { title: "Multi-channel campaigns", desc: "Meta, Google and YouTube campaigns working off the same tracking." },
       { title: "Lead quality loop", desc: "Feedback from your sales team on which leads were good, fed back into targeting." },
       { title: "Cost-per-lead reporting", desc: "One view of spend and leads across channels." },
@@ -203,7 +208,7 @@ export const SERVICES: Service[] = [
       { title: "Scale", desc: "Increase spend on the channels with the best cost per qualified lead." },
     ],
     faqs: [
-      { q: "How fast will I see leads?", a: "Campaigns usually start producing inquiries within the first few weeks, then improve as data builds up. Our commitment is more qualified leads within 30 days. It is a commitment we work toward, not a promise of a specific number of leads." },
+      { q: "How fast will I see leads?", a: `${COMMITMENT.timeline} ${COMMITMENT.promise} ${COMMITMENT.limit}` },
       { q: "What counts as a qualified lead?", a: "We agree that with you at the start, for example a lead in your service area with a stated budget or timeline, and we report against that definition." },
     ],
     caseStudies: ["zameen", "ibadat", "flight"],
@@ -217,9 +222,9 @@ export const SERVICES: Service[] = [
     name: "Content Creation, Reels & Short-Form Video",
     shortName: "Content & Reels",
     h1: "Content creation and reels that people actually watch",
-    metaTitle: "Content Creation Agency Lahore | Reels & Short-Form Video",
+    metaTitle: "Content Creation Agency in Lahore | Reels Production",
     metaDescription:
-      "Instagram Reels, short-form video and social content produced in Lahore. Behind-the-scenes, Q&A, location shoots and promo edits, built for feeds and ads.",
+      "Reels and short videos planned, shot and edited in Lahore for your feed and your ads. Watch one clip turned into two real ads, and see what it costs.",
     primaryKeyword: "content creation agency lahore",
     summary:
       "Reels, short-form video and social content: behind-the-scenes, Q&A, location shoots and promo edits made for feeds and ads.",
@@ -244,6 +249,7 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       { q: "Do you shoot outside Lahore?", a: "Yes. Past shoots include locations around Okara for an artist campaign. Travel is scoped per project." },
+      { q: "How much does it cost to have reels made?", a: `Reels are part of our Growth Campaign at ${formatRange(PACKAGES[1].price!)} a month, tax included. If you only need a shoot or a few edits, tell us how many and we'll send a quote.` },
       { q: "Can content be used in ads?", a: "Yes. We deliver ad-ready cuts so the same footage works organically and in paid campaigns." },
     ],
     caseStudies: ["starshah", "marshall", "asmatariq", "flight"],
@@ -257,14 +263,14 @@ export const SERVICES: Service[] = [
     name: "Social Media Management",
     shortName: "Social Media",
     h1: "Social media management for Facebook, Instagram and X",
-    metaTitle: "Social Media Marketing Agency Lahore | SMM Packages",
+    metaTitle: "Social Media Management in Lahore | Packages & Prices",
     metaDescription:
-      "Social media management in Lahore: designed posts, profile optimisation, publishing and monthly reports. Packages in PKR from Rs 30,000/month.",
-    primaryKeyword: "social media marketing agency lahore",
+      `We run your Facebook, Instagram and X from Lahore. ${formatRange(PACKAGES[0].price!)} a month if you send the posts, ${formatRange(PACKAGES[1].price!)} if we design them.`,
+    primaryKeyword: "social media management packages pakistan",
     summary:
-      "Designed posts, profile optimisation, publishing and community upkeep for Facebook, Instagram and X.",
+      "Profile setup, scheduled posting and monthly reports for Facebook, Instagram and X, with post design on Growth.",
     answer:
-      "Social media management is the ongoing running of your brand's social accounts: planning and designing posts, publishing on schedule, optimising profiles, and reporting what's working. TDM manages Facebook, Instagram and X for businesses in Pakistan, with packages from Rs 30,000 per month and paid promotion available alongside.",
+      "Social media management is the ongoing running of your brand's social accounts: planning and publishing posts, keeping profiles up to date, and reporting what's working. TDM manages Facebook, Instagram and X for businesses in Pakistan. Our Growth Campaign includes post design; on Starter you send us the posts and we publish them.",
     whoFor: [
       "Businesses that need consistent, on-brand posting without hiring in-house",
       "Restaurants, retailers and local brands launching menus, offers or new outlets",
@@ -272,7 +278,7 @@ export const SERVICES: Service[] = [
     ],
     deliverables: [
       { title: "Profile optimisation", desc: "Bio, covers, highlights and contact buttons set up properly." },
-      { title: "Designed posts", desc: "Posters, banners and carousels in your brand style." },
+      { title: "Designed posts", desc: "Posters, banners and carousels in your brand style. Included in Growth; on Starter you send us the posts." },
       { title: "Publishing", desc: "Scheduled posting across Facebook, Instagram and X." },
       { title: "Monthly report", desc: "Reach, engagement and follower trends, with next month's plan." },
     ],
@@ -283,8 +289,8 @@ export const SERVICES: Service[] = [
       { title: "Review", desc: "Report results and adjust." },
     ],
     faqs: [
-      { q: "How much does social media management cost in Pakistan?", a: "TDM's Starter & Maintenance package starts at Rs 30,000 per month and the Growth Campaign at Rs 70,000 per month, both tax-inclusive. These are starting prices that can be adjusted to your requirements. Ad spend is separate and billed to your own account." },
-      { q: "Do you create the posts or do I?", a: "On Starter you provide creatives and we manage the accounts. On Growth our team creates the content." },
+      { q: "How much does social media management cost in Pakistan?", a: `${PRICING_ANSWER} Starter covers publishing posts you supply; Growth also covers designing them.` },
+      { q: "Do you create the posts or do I?", a: "On Starter you send us the posts and we publish them and manage the accounts. On Growth our team designs the posts for you." },
     ],
     caseStudies: ["zorobroast", "asmatariq"],
     articles: ["how-to-choose-a-digital-marketing-agency-pakistan"],
@@ -324,7 +330,7 @@ export const SERVICES: Service[] = [
       { title: "Launch", desc: "Test on mobile and desktop, then go live." },
     ],
     faqs: [
-      { q: "Is web development included in your packages?", a: "Website development is included in the Growth Campaign. Larger builds are scoped as a custom package, and every package can be adjusted to your requirements." },
+      { q: "Is web development included in your packages?", a: "Website development is included in the Growth Campaign. Larger builds are quoted as a custom package." },
     ],
     caseStudies: [],
     articles: [],

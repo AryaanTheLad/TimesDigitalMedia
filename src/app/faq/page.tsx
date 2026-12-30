@@ -11,7 +11,7 @@ import { breadcrumbNode, faqNode, graph, webPageNode } from "@/lib/schema";
 
 const TITLE = "FAQ: Pricing, Ad Spend & Results";
 const DESCRIPTION =
-  "Answers about Times Digital Media: what we do, pricing in PKR, ad spend, results timelines, international clients and advertising on Times of Islamabad.";
+  "Answers about Times Digital Media: what we do, pricing in PKR, ad spend, how soon results show and advertising on Times of Islamabad.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/faq" });
 
@@ -32,7 +32,7 @@ export default function FAQPage() {
           title="Questions we get asked most."
           lead="Short, direct answers about who we are, what we charge, how ad spend works and what to expect. Can't find yours? Message us on WhatsApp."
         />
-        <section className="py-10 md:py-14">
+        <section className="py-12 md:py-16">
           <div className="max-w-4xl mx-auto px-6 md:px-12">
             <FAQList faqs={FAQS} group="faq-page" />
             <p className="mt-8 text-sm text-[#57534E] font-medium">

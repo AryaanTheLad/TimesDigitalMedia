@@ -72,7 +72,7 @@ export default function MediaNetworkPage() {
         />
 
         {/* Audience */}
-        <section className="py-10 md:py-14">
+        <section className="py-12 md:py-16">
           <div className="max-w-7xl mx-auto px-6 md:px-12">
             <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b]">Who you&apos;ll reach</h2>
             <dl className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
@@ -96,7 +96,7 @@ export default function MediaNetworkPage() {
         <SocialProof variant="insights" />
 
         {/* Properties + relationship */}
-        <section className="py-10 md:py-14 border-t border-stone-100">
+        <section className="py-12 md:py-16 border-t border-stone-100">
           <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5">
               <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b]">What&apos;s in the network</h2>
@@ -119,7 +119,7 @@ export default function MediaNetworkPage() {
         </section>
 
         {/* Formats + process */}
-        <section className="py-10 md:py-14 border-t border-stone-100">
+        <section className="py-12 md:py-16 border-t border-stone-100">
           <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
               <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b]">Formats</h2>
@@ -158,7 +158,7 @@ export default function MediaNetworkPage() {
         </section>
 
         {/* Inquiry */}
-        <section id="inquiry" className="py-10 md:py-14 border-t border-stone-100 scroll-mt-24">
+        <section id="inquiry" className="py-12 md:py-16 border-t border-stone-100 scroll-mt-24">
           <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5">
               <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b]">Want to run ads as well?</h2>
@@ -172,7 +172,7 @@ export default function MediaNetworkPage() {
           </div>
         </section>
 
-        <section className="py-10 md:py-12 border-t border-stone-100">
+        <section className="py-12 md:py-16 border-t border-stone-100">
           <div className="max-w-4xl mx-auto px-6 md:px-12">
             <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b] mb-6">Media network questions</h2>
             <FAQList faqs={NETWORK_FAQS} group="network-faq" />

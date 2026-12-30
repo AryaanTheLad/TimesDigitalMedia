@@ -13,11 +13,11 @@ import { CLIENT_LOGOS } from "@/data/caseStudies";
  */
 export default function Clients() {
   return (
-    <section id="clients" className="relative py-8 md:py-12 bg-transparent border-t border-stone-100">
+    <section id="clients" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full">
 
         {/* Section eyebrow */}
-        <div className="mb-8 flex flex-col items-start">
+        <div className="mb-10 md:mb-12 flex flex-col items-start">
           <span className="text-[9px] font-mono tracking-widest uppercase text-stone-500">
             06 / Clients
           </span>

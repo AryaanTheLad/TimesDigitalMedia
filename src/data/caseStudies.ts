@@ -83,6 +83,8 @@ export interface CaseStudy {
   /** Self-hosted campaign videos (ad creatives we edited and run as ads). */
   videos?: VideoItem[];
   /** Ads Manager screenshots. Publish only with the client's consent. */
+  /** For Google when the description runs past about 155 characters. */
+  metaDescription?: string;
   proofShots?: ProofShot[];
   /** Reporting window the proof shots cover, e.g. "6 Sep – 5 Oct 2026". */
   proofPeriod?: string;
@@ -101,6 +103,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     // [[REVIEW]] Add results (reach, views) if the client clears them.
     id: "etihadtown",
+    metaDescription: "How we promoted the Etihad Town Phase IV launch reel with Tabish Ahmed Hashmi on Times Digital Media and Times of Islamabad.",
     name: "Etihad Town",
     subtitle: "Phase IV Launch Promotion",
     description:
@@ -147,6 +150,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: "zameen",
+    metaDescription: "Paid placements and lead campaigns for Zameen.com, with launch assets for projects, expos and open houses aimed at buyers and investors.",
     name: "Zameen.com",
     subtitle: "Digital Property Campaigns",
     description:
@@ -439,10 +443,11 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: "afsana",
+    metaDescription: "44 WhatsApp leads in 30 days at Rs 213.63 each for a Lahore nail studio. See the ads, the audience test and the Ads Manager screenshots.",
     name: "Nail Art by Afsana",
     subtitle: "Nail Studio Branding & Booking Ads",
     description:
-      "A full brand and content build for a Lahore nail, lash and brow studio: logo and profile identity, Instagram highlight covers, a price and booking story set, and edited ad reels running as Meta conversation campaigns that send bookings straight to WhatsApp.",
+      "A full brand and content build for a Lahore nail, lash and brow studio: logo and profile identity, Instagram highlight covers, a price and booking story set, and edited ad reels running as Meta campaigns that open a WhatsApp chat with the studio.",
     category: "Beauty & Nail Studio",
     industry: "beauty",
     services: ["content-creation", "social-media-management", "meta-ads"],
@@ -455,16 +460,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Ran the reels as Meta conversation campaigns to WhatsApp, testing caption and price variants of the same footage against each other.",
     ],
     results: [
-      "44 WhatsApp booking conversations in 30 days at Rs 213.63 each, from Rs 9,399.76 of ad spend",
+      "44 WhatsApp leads in 30 days at Rs 213.63 each, from Rs 9,399.76 of ad spend",
       "Meta marked the booking campaign high performing: 39,543 impressions and 23,997 people reached",
-      "Advantage+ audience beat manual targeting, bringing conversations down to Rs 177.99 each",
+      "Advantage+ audience beat manual targeting, bringing the cost down to Rs 177.99 per lead",
       "Awareness campaigns ran alongside at Rs 0.06 per video view and Rs 0.10 per post engagement",
     ],
     stats: [
-      { label: "Conversations", value: "44 in 30 Days" },
-      { label: "Cost / Conversation", value: "Rs 213.63" },
+      { label: "WhatsApp Leads", value: "44 in 30 Days" },
+      { label: "Cost / Lead", value: "Rs 213.63" },
       { label: "People Reached", value: "23,997" },
-      { label: "Best Ad Set", value: "Rs 177.99 / Chat" },
+      { label: "Best Ad Set", value: "Rs 177.99 / Lead" },
     ],
     logoPath: "/logo_afsana.jpg",
     logoPadding: "p-0",
@@ -491,8 +496,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         title: "The booking campaign, marked high performing",
         alt: "Meta Ads Manager campaign table for the Nail Art by Afsana ad account: the booking campaign shows 44 messaging conversations at Rs213.63 per conversation on Rs9,399.76 spent, labelled high performing.",
         caption:
-          "The WhatsApp booking campaign produced 44 messaging conversations at Rs 213.63 each. Meta labelled it high performing. The two awareness campaigns above it ran on much smaller budgets.",
-        keyNumbers: ["44 messaging conversations", "Rs 213.63 per conversation", "Rs 9,399.76 spent"],
+          "The WhatsApp booking campaign brought in 44 WhatsApp leads at Rs 213.63 each. Ads Manager calls them messaging conversations: chats started from the ad. Meta labelled it high performing. The two awareness campaigns above it ran on much smaller budgets.",
+        keyNumbers: ["44 WhatsApp leads", "Rs 213.63 per lead", "Rs 9,399.76 spent"],
       },
       {
         src: "/proof_afsana_adsets.jpg",
@@ -501,8 +506,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         title: "Three audiences tested against each other",
         alt: "Meta Ads Manager ad set table: Detailed Ad Set 18 conversations at Rs232.82, ADV+ Ad Set 23 conversations at Rs177.99, Broad Ad Set 3 conversations at Rs371.80.",
         caption:
-          "The same creatives ran against three audiences. Advantage+ won at Rs 177.99 per conversation, detailed targeting followed at Rs 232.82, and the broad set was switched off at Rs 371.80.",
-        keyNumbers: ["Advantage+: 23 chats at Rs 177.99", "Detailed: 18 chats at Rs 232.82", "Broad: 3 chats at Rs 371.80"],
+          "The same creatives ran against three audiences. Advantage+ won at Rs 177.99 per lead, detailed targeting followed at Rs 232.82, and the broad set was switched off at Rs 371.80.",
+        keyNumbers: ["Advantage+: 23 leads at Rs 177.99", "Detailed: 18 leads at Rs 232.82", "Broad: 3 leads at Rs 371.80"],
       },
       {
         src: "/proof_afsana_reach.jpg",
@@ -518,11 +523,11 @@ export const CASE_STUDIES: CaseStudy[] = [
         src: "/proof_afsana_ads.jpg",
         width: 1750,
         height: 500,
-        title: "Which creatives produced the chats",
+        title: "Which ads brought in the leads",
         alt: "Meta Ads Manager ad table for the booking ad set: Creative Image 1 with 11 messaging conversations at Rs196.02, Creative Video 3 with 7 at Rs171.12, Wedding Bow with 3 at Rs45.16.",
         caption:
-          "Ad-level results inside the winning ad set. One static set carried the volume at 11 conversations, the reels added 7 more, and the wedding-season cut produced the cheapest chats of the month.",
-        keyNumbers: ["Creative Image 1: 11 chats", "Creative Video 3: 7 chats at Rs 171.12", "Wedding Bow: Rs 45.16 per chat"],
+          "Ad-level results inside the winning ad set. One static set carried the volume at 11 leads, the reels added 7 more, and the wedding-season cut produced the cheapest chats of the month.",
+        keyNumbers: ["Creative Image 1: 11 leads", "Creative Video 3: 7 leads at Rs 171.12", "Wedding Bow: Rs 45.16 per lead"],
       },
       {
         src: "/proof_afsana_videoviews.jpg",

@@ -10,7 +10,7 @@ export function RelatedCaseStudies({ ids, heading = "Related work" }: { ids: str
   const items = ids.map(getCaseStudy).filter((c): c is NonNullable<typeof c> => Boolean(c));
   if (items.length === 0) return null;
   return (
-    <section className="py-10 md:py-12 border-t border-stone-100">
+    <section className="py-12 md:py-16 border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b] mb-6">{heading}</h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -40,7 +40,7 @@ export function RelatedArticles({ slugs, heading = "Guides" }: { slugs: string[]
   const items = slugs.map(getArticleMeta).filter((a): a is NonNullable<typeof a> => Boolean(a));
   if (items.length === 0) return null;
   return (
-    <section className="py-10 md:py-12 border-t border-stone-100">
+    <section className="py-12 md:py-16 border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b] mb-6">{heading}</h2>
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-6">
@@ -63,7 +63,7 @@ export function RelatedServices({ slugs, heading = "Related services" }: { slugs
   const items = slugs.map(getService).filter((s): s is NonNullable<typeof s> => Boolean(s));
   if (items.length === 0) return null;
   return (
-    <section className="py-10 md:py-12 border-t border-stone-100">
+    <section className="py-12 md:py-16 border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight text-[#09090b] mb-6">{heading}</h2>
         <ul className="flex flex-wrap gap-3">

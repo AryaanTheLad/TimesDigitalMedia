@@ -55,7 +55,7 @@ export default function Footer() {
     <footer className="w-full flex flex-col">
 
       {/* ─── Closing CTA Section ─── */}
-      <div className="bg-[#09090b] text-white py-8 md:py-12 relative overflow-hidden">
+      <div className="bg-[#09090b] text-white py-12 md:py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-dot-pattern opacity-10 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center text-center gap-6">
@@ -129,7 +129,7 @@ export default function Footer() {
                   <Phone className="w-3.5 h-3.5 text-[#E8000E]" aria-hidden="true" />
                   <span>{SITE.phone.display}</span>
                 </a>
-                <span className="text-zinc-500">Lahore, Pakistan · serving clients across Pakistan and abroad</span>
+                <span className="text-zinc-500">Lahore, Pakistan · serving clients across Pakistan</span>
               </div>
             </div>
 

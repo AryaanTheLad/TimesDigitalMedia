@@ -17,10 +17,10 @@ import { buildMetadata } from "@/lib/seo";
 import { graph, webPageNode } from "@/lib/schema";
 import { HOME_FAQS } from "@/data/faqs";
 import { SITE } from "@/data/site";
-import { PACKAGES } from "@/data/pricing";
+import { PRICE_SPAN } from "@/data/pricing";
 
-const TITLE = `Performance Marketing Agency in Lahore | ${SITE.name}`;
-const DESCRIPTION = `Lahore performance marketing agency running Meta, Google & YouTube ads judged on cost per lead and ROAS, with real Ads Manager results. From ${PACKAGES[0].priceLabel}/month.`;
+const TITLE = `Digital Marketing Agency in Lahore | ${SITE.name}`;
+const DESCRIPTION = `Digital marketing agency in Lahore, Pakistan for Meta, Google and YouTube ads, reels and websites. See real Ads Manager results. ${PRICE_SPAN} a month.`;
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/", absoluteTitle: true });
 

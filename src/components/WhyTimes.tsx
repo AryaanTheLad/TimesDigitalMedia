@@ -14,13 +14,13 @@ const FACTS = [
 
 export default function WhyTimes() {
   return (
-    <section id="why-times" className="relative py-10 md:py-16 bg-transparent border-t border-stone-100">
+    <section id="why-times" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="rounded-[32px] bg-[#09090b] text-white p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
             <span className="text-[9px] font-mono tracking-widest uppercase text-zinc-500">07 / The extra advantage</span>
             <h2 className="text-3xl sm:text-4xl font-black font-display tracking-tight leading-[1.05] mt-4">
-              Any agency can run your ads. <span className="text-[#E8000E]">We can also launch you to our own audience.</span>
+              We run your ads. <span className="text-[#E8000E]">We can also launch you to our own audience.</span>
             </h2>
             <p className="mt-5 text-sm sm:text-base text-zinc-400 font-medium leading-relaxed max-w-xl">
               Times Digital Media is part of the same group as Times of Islamabad. Growth Campaign clients get weekly posts

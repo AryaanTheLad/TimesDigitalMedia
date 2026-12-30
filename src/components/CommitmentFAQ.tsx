@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import JsonLd from "./JsonLd";
 import { faqNode } from "@/lib/schema";
 import type { FAQ } from "@/data/faqs";
+import { COMMITMENT } from "@/data/commitment";
 
 /**
  * Commitment strip + FAQ accordion.
@@ -42,14 +43,14 @@ interface CommitmentFAQProps {
 
 export default function CommitmentFAQ({ faqs, showStrip = true, heading = "Common Questions", withSchema = true, footer }: CommitmentFAQProps) {
   return (
-    <section id="faq" className="relative py-8 md:py-12 bg-transparent border-t border-stone-100">
+    <section id="faq" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100">
       {withSchema && <JsonLd data={{ "@context": "https://schema.org", ...faqNode(faqs) }} />}
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Commitment strip: worded as a commitment, never as an assurance of results */}
         {showStrip && (
           <div className="bg-[#E8000E] text-white py-8 sm:py-12 rounded-[32px] text-center px-6 sm:px-12 mb-12 md:mb-16">
             <p className="text-2xl sm:text-3xl lg:text-4xl font-black font-display tracking-tight max-w-4xl mx-auto leading-[1.1]">
-              More revenue, sales and qualified leads in 30 days.
+              {COMMITMENT.headline}
             </p>
             <p className="text-sm font-medium text-white/85 mt-4">
               That&apos;s our commitment.

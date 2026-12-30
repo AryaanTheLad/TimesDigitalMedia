@@ -10,7 +10,7 @@ import { caseStudiesByEvidence } from "@/data/caseStudies";
 
 const TITLE = "Case Studies & Campaign Results";
 const DESCRIPTION =
-  "Meta Ads results and case studies: 44 WhatsApp bookings at Rs 213 each for Nail Art by Afsana, plus Flight Education, Star Shah, Zameen.com, Ibadat University and more.";
+  "Meta Ads results and case studies: 44 WhatsApp leads at Rs 213.63 each for Nail Art by Afsana, plus Zameen.com, Flight Education and Star Shah.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/portfolio" });
 

@@ -6,7 +6,8 @@
 
 import { ENTITY, SITE } from "./site";
 import { NETWORK_STATS } from "./stats";
-import { PRICING_ANSWER, PRICING_NOTES } from "./pricing";
+import { COMMITMENT } from "./commitment";
+import { PACKAGES, PRICING_ANSWER, PRICING_NOTES } from "./pricing";
 
 export interface FAQ {
   id: string;
@@ -27,7 +28,7 @@ export const FAQS: FAQ[] = [
   {
     id: "where-based",
     q: "Where is Times Digital Media based?",
-    a: `TDM is based in ${SITE.location.city}, ${SITE.location.country}, and works with clients across Pakistan, including Karachi, Islamabad and Rawalpindi, as well as clients abroad. To talk to the team, message us on WhatsApp, call ${SITE.phone.display} or email ${SITE.email}.`,
+    a: `TDM is based in ${SITE.location.city}, ${SITE.location.country}, and works with clients across Pakistan, including Karachi, Islamabad and Rawalpindi. To talk to the team, message us on WhatsApp, call ${SITE.phone.display} or email ${SITE.email}.`,
   },
   {
     id: "how-much",
@@ -38,34 +39,32 @@ export const FAQS: FAQ[] = [
   {
     id: "ad-spend",
     q: "Is ad spend included in the fee?",
-    a: "No. Your ad budget is billed directly to your own Meta or Google account. You own your ad accounts, see exactly where every rupee goes and keep full control of your data. Our fee covers strategy, creative, setup, optimisation and reporting.",
+    a: "No. Your ad budget is billed directly to your own Meta or Google account. You own your ad accounts, see exactly where every rupee goes and keep full control of your data. Our fee covers strategy, setup, optimisation and reporting. On Growth it also covers making the ads; on Starter you send us the images and videos.",
     home: true,
   },
   {
     id: "results-speed",
     q: "How fast will I see results?",
-    a: "Most clients see measurable lead flow within the first 14–21 days of campaign launch. Full optimisation and scaling typically happen by day 30–45 as we accumulate data and refine targeting. 'Growth you can see in 30 days' is a commitment we work toward, not a promise of a specific number of leads or sales.",
+    a: `${COMMITMENT.timeline} ${COMMITMENT.promise} ${COMMITMENT.limit}`,
     home: true,
-    review: "[[REVIEW]] '14–21 days' and 'day 30–45' timings carried over from the previous site; confirm they still reflect typical client results.",
   },
   {
     id: "doesnt-work",
     q: "What if it doesn't work?",
-    // Existing answer kept: it is already framed as a commitment and makes no refund promise.
-    a: "We're fully invested in your success. Our team continuously optimises campaigns based on real data, and we maintain transparent reporting so you always know exactly what's happening. We don't rest until your campaigns are performing.",
+    // Owner-confirmed policy (Dec 2026): adjust, and the client is free to leave.
+    a: "We go through the numbers with you, change what isn't working, such as the audience, the ad or the budget, and test again. If you still aren't happy, you can leave. The ad account is yours, so your campaigns and data stay with you.",
     home: true,
   },
   {
     id: "outside-pakistan",
     q: "Do you work with clients outside Pakistan?",
-    a: `Yes. While our core team and media network are based in Pakistan, we manage campaigns for clients across the Middle East, UK, US and Canada. Paid ads and digital strategy are borderless. International clients have separate pricing, available on request.`,
+    a: `We can. Our clients today are in Pakistan, but we can run Meta, Google and YouTube ads in other countries too. Tell us your market and we'll send a separate quote.`,
     home: true,
-    review: "[[REVIEW]] Claim of clients in the Middle East, UK, US and Canada carried over from the previous site; confirm.",
   },
   {
     id: "business-size",
     q: "What size businesses do you take on?",
-    a: "We work with businesses starting from our Starter package, which begins at Rs 30,000 per month, up to large organisations with custom requirements. Every package can be adjusted to your requirements, so if you're serious about growth, there's a package that fits.",
+    a: `From home-based studios to national brands. Our clients include Nail Art by Afsana, Zameen.com and Ibadat International University. Smaller businesses usually start on Starter (${PACKAGES[0].priceLabel} per month); larger organisations get a custom package.`,
   },
   {
     id: "media-network",
@@ -85,7 +84,7 @@ export const FAQS: FAQ[] = [
   {
     id: "tdm-vs-media-times",
     q: "Is Times Digital Media related to Media Times Limited or Daily Times?",
-    a: `No. ${ENTITY.disambiguation} Times Digital Media is a performance marketing agency in Lahore and part of the same group as Times of Islamabad.`,
+    a: `No. ${ENTITY.disambiguation} Times Digital Media is a digital marketing agency in Lahore and part of the same group as Times of Islamabad.`,
   },
   {
     id: "contract",

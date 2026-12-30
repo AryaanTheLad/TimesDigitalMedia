@@ -96,11 +96,11 @@ export default function Contact() {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-[#09090b] leading-[1.1] mb-6">
-              Ready to Scale Your Brand? <span className="text-[#E8000E]">Let&apos;s Talk.</span>
+              Tell us what you need. <span className="text-[#E8000E]">Let&apos;s talk.</span>
             </h1>
             
             <p className="text-sm sm:text-base text-zinc-500 max-w-lg leading-relaxed font-body font-medium mb-8">
-              Send a campaign inquiry or reach us directly by phone, WhatsApp or email. We&apos;re based in Lahore and work with clients across Pakistan and abroad.
+              Fill in the form, or reach us by phone, WhatsApp or email. We&apos;re based in Lahore and work with clients across Pakistan.
             </p>
 
             {/* Direct Contact Cards */}
@@ -115,7 +115,7 @@ export default function Contact() {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="block text-[9px] text-zinc-500 font-bold uppercase tracking-wider font-mono">Email Us Directly</span>
+                  <span className="block text-[9px] text-zinc-500 font-bold uppercase tracking-wider font-mono">Email</span>
                   <span className="text-xs sm:text-sm font-bold text-zinc-800 break-all">{SITE.email}</span>
                 </div>
               </a>
@@ -130,7 +130,7 @@ export default function Contact() {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="block text-[9px] text-zinc-500 font-bold uppercase tracking-wider font-mono">Call Our Team</span>
+                  <span className="block text-[9px] text-zinc-500 font-bold uppercase tracking-wider font-mono">Phone</span>
                   <span className="text-xs sm:text-sm font-bold text-zinc-800">{SITE.phone.display}</span>
                 </div>
               </a>
@@ -149,8 +149,8 @@ export default function Contact() {
                   </svg>
                 </div>
                 <div>
-                  <span className="block text-[9px] text-emerald-600 font-bold uppercase tracking-wider font-mono">Chat on WhatsApp</span>
-                  <span className="text-xs sm:text-sm font-bold text-emerald-800">Connect in Real-Time</span>
+                  <span className="block text-[9px] text-emerald-600 font-bold uppercase tracking-wider font-mono">WhatsApp</span>
+                  <span className="text-xs sm:text-sm font-bold text-emerald-800">Chat on WhatsApp</span>
                 </div>
               </a>
             </div>
@@ -183,9 +183,9 @@ export default function Contact() {
                   <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
                   <div>
                     <span className="block text-[10px] text-zinc-500 font-mono tracking-widest uppercase">
-                      INQUIRY SYSTEM SECURE
+                      Contact form
                     </span>
-                    <span className="text-sm font-bold text-zinc-900">Send a Direct Inquiry</span>
+                    <span className="text-sm font-bold text-zinc-900">Send us a message</span>
                   </div>
                 </div>
                 
@@ -213,7 +213,7 @@ export default function Contact() {
 
                     <div className="flex flex-col gap-1.5">
                       <label htmlFor="email" className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
-                        Work Email
+                        Email
                       </label>
                       <input
                         required
@@ -243,7 +243,7 @@ export default function Contact() {
 
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="adSpend" className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
-                      What is your current monthly ad spend?
+                      Monthly ad budget
                     </label>
                     <div className="relative w-full">
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-extrabold text-zinc-500 select-none" aria-hidden="true">
@@ -255,7 +255,7 @@ export default function Contact() {
                         id="adSpend"
                         value={adSpend}
                         onChange={(e) => setAdSpend(e.target.value)}
-                        placeholder="e.g. 100,000 / month (PKR)"
+                        placeholder="e.g. 50,000"
                         className="w-full bg-white border border-zinc-200 rounded-xl pl-10 pr-4 py-3.5 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all font-medium shadow-sm"
                       />
                     </div>
@@ -263,7 +263,7 @@ export default function Contact() {
 
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="hurdles" className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
-                      What are your primary scaling hurdles?
+                      What do you need help with?
                     </label>
                     <input
                       required
@@ -271,21 +271,21 @@ export default function Contact() {
                       id="hurdles"
                       value={hurdles}
                       onChange={(e) => setHurdles(e.target.value)}
-                      placeholder="e.g. creative exhaustion, tracking bugs, poor ROAS"
+                      placeholder="e.g. Meta ads, reels, a new website"
                       className="w-full bg-white border border-zinc-200 rounded-xl px-4 py-3.5 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all font-medium shadow-sm"
                     />
                   </div>
 
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="message" className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
-                      Campaign Details & Target Goals
+                      Anything else we should know? (Optional)
                     </label>
                     <textarea
                       rows={3}
                       id="message"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Tell us about your brand, product average order value, and scaling targets..."
+                      placeholder="Tell us about your business and what you want to achieve"
                       className="w-full bg-white border border-zinc-200 rounded-xl px-4 py-3.5 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all font-medium resize-none shadow-sm"
                     />
                   </div>
@@ -309,11 +309,11 @@ export default function Contact() {
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                        <span>Routing Inquiry...</span>
+                        <span>Sending...</span>
                       </div>
                     ) : (
                       <>
-                        <span>Submit Campaign Request</span>
+                        <span>Send message</span>
                         <ArrowRight className="w-4 h-4" />
                       </>
                     )}
@@ -323,7 +323,7 @@ export default function Contact() {
 
               {/* Verification assurance label */}
               <div className="mt-8 pt-4 border-t border-zinc-200 flex items-center text-[9px] text-zinc-500 font-bold uppercase tracking-wider">
-                <span>Secure Server Encryption</span>
+                <span>Prefer to talk? Call or WhatsApp {SITE.phone.display}</span>
               </div>
             </div>
           </div>

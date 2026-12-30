@@ -29,7 +29,7 @@ const PILLARS = [
 
 export default function ServicePillars() {
   return (
-    <section id="services" className="relative py-10 md:py-16 bg-transparent border-t border-stone-100">
+    <section id="services" className="relative py-12 md:py-16 bg-transparent border-t border-stone-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="mb-10 md:mb-12 flex flex-col items-start max-w-3xl">
           <span className="text-[9px] font-mono tracking-widest uppercase text-stone-500">03 / What we do</span>

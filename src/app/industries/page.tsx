@@ -33,7 +33,7 @@ export default function IndustriesPage() {
           title="Industries we know from real campaigns."
           lead="We only list industries where we've done client work you can see. Each page covers what makes marketing in that sector hard, how we approach it, and the case studies behind it."
         />
-        <section className="py-10 md:py-14">
+        <section className="py-12 md:py-16">
           <div className="max-w-7xl mx-auto px-6 md:px-12">
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {INDUSTRIES.map((ind) => (
